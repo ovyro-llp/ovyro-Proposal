@@ -27,7 +27,6 @@ html {
   -moz-osx-font-smoothing: grayscale;
   scrollbar-width: thin;
   scrollbar-color: var(--line) var(--void);
-  scroll-snap-type: y mandatory;
 }
 
 body {
@@ -154,4 +153,48 @@ body {
 
 .animate-apex-pulse {
   animation: apexPulse 4s ease-in-out infinite;
+}
+
+/* Interactive Funnel SVG Edge & Node States */
+.funnel-edge {
+  fill: none;
+  stroke: #475569;
+  stroke-width: 1.5;
+  opacity: 0.45;
+  transition: all 0.2s ease;
+}
+
+.funnel-edge.highlighted {
+  stroke: #38bdf8;
+  stroke-width: 2.8;
+  opacity: 1;
+}
+
+.funnel-edge.dimmed {
+  opacity: 0.1;
+}
+
+.funnel-node {
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.funnel-node.dimmed {
+  opacity: 0.2;
+}
+
+.funnel-node:hover .node-box,
+.funnel-node.selected .node-box {
+  fill: #1c2947;
+  stroke-width: 2.2;
+  filter: drop-shadow(0 0 10px rgba(56, 189, 248, 0.4));
+}
+
+@keyframes pulseGlow {
+  0%, 100% { opacity: 0.85; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.04); }
+}
+
+.pulse-badge {
+  animation: pulseGlow 3s infinite ease-in-out;
 }

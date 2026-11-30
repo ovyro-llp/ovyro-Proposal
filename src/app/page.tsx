@@ -22,32 +22,76 @@ function MainContent() {
   const [activeSheet, setActiveSheet] = useState<SheetType>(null);
   const snapTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const isSnappingRef = useRef(false);
+  const stageIndexRef = useRef(0);
 
-  const handleScrollToProgress = useCallback(
-    (target: number) => {
-      const clamped = Math.max(0, Math.min(1, target));
+  // Keep current stage index synced with scrollProgress
+  useEffect(() => {
+    if (!isSnappingRef.current) {
+      stageIndexRef.current = Math.max(
+        0,
+        Math.min(SNAP_POINTS.length - 1, Math.round(scrollProgress * (SNAP_POINTS.length - 1)))
+      );
+    }
+  }, [scrollProgress]);
+
+  const handleScrollToStage = useCallback(
+    (index: number) => {
+      const clampedIdx = Math.max(0, Math.min(SNAP_POINTS.length - 1, index));
+      const target = SNAP_POINTS[clampedIdx];
       const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
-      const targetY = clamped * maxScroll;
+      const targetY = target * maxScroll;
 
+      stageIndexRef.current = clampedIdx;
       isSnappingRef.current = true;
+
       if (lenis) {
         lenis.scrollTo(targetY, {
-          duration: 0.75,
-          onComplete: () => {
-            isSnappingRef.current = false;
-          },
+          duration: 0.72,
+          lock: true,
         });
       } else {
         window.scrollTo({ top: targetY, behavior: "smooth" });
-        setTimeout(() => {
-          isSnappingRef.current = false;
-        }, 750);
       }
+
+      setTimeout(() => {
+        isSnappingRef.current = false;
+      }, 760);
     },
     [lenis]
   );
 
-  // Smooth snap scrolling after wheel/trackpad/touch settles
+  const handleScrollToProgress = useCallback(
+    (target: number) => {
+      const idx = Math.round(Math.max(0, Math.min(1, target)) * (SNAP_POINTS.length - 1));
+      handleScrollToStage(idx);
+    },
+    [handleScrollToStage]
+  );
+
+  // Directional wheel-step snap scrolling (one flick = clean snap to next/prev stage)
+  useEffect(() => {
+    const handleWheel = (e: WheelEvent) => {
+      if (activeSheet) return;
+      // Ignore horizontal trackpad swipes
+      if (Math.abs(e.deltaY) < Math.abs(e.deltaX)) return;
+
+      e.preventDefault();
+
+      if (isSnappingRef.current) return;
+      if (Math.abs(e.deltaY) < 10) return;
+
+      const dir = e.deltaY > 0 ? 1 : -1;
+      const nextIdx = Math.max(0, Math.min(SNAP_POINTS.length - 1, stageIndexRef.current + dir));
+      if (nextIdx !== stageIndexRef.current) {
+        handleScrollToStage(nextIdx);
+      }
+    };
+
+    window.addEventListener("wheel", handleWheel, { passive: false });
+    return () => window.removeEventListener("wheel", handleWheel);
+  }, [activeSheet, handleScrollToStage]);
+
+  // Settle-snap fallback for touch / scrollbar drag
   useEffect(() => {
     if (activeSheet || isSnappingRef.current) return;
 
@@ -56,54 +100,44 @@ function MainContent() {
     }
 
     snapTimerRef.current = setTimeout(() => {
-      // Find nearest snap waypoint
-      let nearest = SNAP_POINTS[0];
-      let minDist = Infinity;
-      for (const pt of SNAP_POINTS) {
-        const d = Math.abs(scrollProgress - pt);
-        if (d < minDist) {
-          minDist = d;
-          nearest = pt;
-        }
+      const nearestIdx = Math.max(
+        0,
+        Math.min(SNAP_POINTS.length - 1, Math.round(scrollProgress * (SNAP_POINTS.length - 1)))
+      );
+      const dist = Math.abs(scrollProgress - SNAP_POINTS[nearestIdx]);
+      if (dist > 0.008) {
+        handleScrollToStage(nearestIdx);
       }
-
-      // Snap if we are between stages
-      if (minDist > 0.008 && minDist < 0.055) {
-        handleScrollToProgress(nearest);
-      }
-    }, 130);
+    }, 180);
 
     return () => {
       if (snapTimerRef.current) {
         clearTimeout(snapTimerRef.current);
       }
     };
-  }, [scrollProgress, activeSheet, handleScrollToProgress]);
+  }, [scrollProgress, activeSheet, handleScrollToStage]);
 
   // Keyboard ArrowDown / ArrowUp stage snapping
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
       if (activeSheet) return;
-      const currentIdx = Math.round(scrollProgress * (SNAP_POINTS.length - 1));
 
       if (e.key === "ArrowDown" || e.key === "PageDown") {
         e.preventDefault();
-        const nextIdx = Math.min(SNAP_POINTS.length - 1, currentIdx + 1);
-        handleScrollToProgress(SNAP_POINTS[nextIdx]);
+        handleScrollToStage(stageIndexRef.current + 1);
       } else if (e.key === "ArrowUp" || e.key === "PageUp") {
         e.preventDefault();
-        const prevIdx = Math.max(0, currentIdx - 1);
-        handleScrollToProgress(SNAP_POINTS[prevIdx]);
+        handleScrollToStage(stageIndexRef.current - 1);
       }
     };
 
     window.addEventListener("keydown", handleKeyDown);
     return () => window.removeEventListener("keydown", handleKeyDown);
-  }, [scrollProgress, activeSheet, handleScrollToProgress]);
+  }, [activeSheet, handleScrollToStage]);
 
   return (
     <div className="relative min-h-screen bg-[#f8f7f5] text-[#111015] overflow-x-hidden w-full selection:bg-[#d95f2d] selection:text-white">
-      {/* Fixed Full-Screen 3D RAD Funnel World */}
+      {/* Fixed Full-Screen 3D OVYRO Method World */}
       <ThreeEngine />
 
       {/* Pinned Scrollytelling Statements Overlay */}
@@ -112,7 +146,7 @@ function MainContent() {
         onOpenSheet={setActiveSheet}
       />
 
-      {/* RAD Funnel HUD (Header, Layer Rail, Bottom Telemetry) */}
+      {/* OVYRO Telemetry HUD (Header, Chapter Rail, Bottom Pill) */}
       <HudOverlay
         scrollProgress={scrollProgress}
         onOpenSheet={setActiveSheet}
@@ -126,10 +160,10 @@ function MainContent() {
         onOpenSheet={setActiveSheet}
       />
 
-      {/* 6 Snap-Aligned Full-Viewport Scroll Stages (600vh total) */}
+      {/* 10 Full-Viewport Scroll Stages (1000vh total) */}
       <div className="w-full pointer-events-none" aria-hidden="true">
         {SNAP_POINTS.map((pt) => (
-          <div key={pt} className="w-full h-screen snap-start snap-always" />
+          <div key={pt} className="w-full h-screen" />
         ))}
       </div>
     </div>
