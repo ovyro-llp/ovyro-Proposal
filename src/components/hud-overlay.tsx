@@ -40,10 +40,14 @@ export function HudOverlay({
       {/* ---------------------------------------------------- */}
       <header className="fixed top-0 left-0 right-0 z-30 flex items-center justify-between px-6 py-5 md:px-10 md:py-6 pointer-events-none">
         <div
-          className="flex items-center gap-2.5 pointer-events-auto cursor-pointer"
+          className="flex items-center gap-2 pointer-events-auto cursor-pointer"
           onClick={() => onScrollToProgress(0)}
         >
-          <span className="w-2.5 h-2.5 rounded-full bg-[#d95f2d] shadow-[0_0_10px_#d95f2d] animate-pulse" />
+          <img
+            src="/images/ovyro-logo.jpg"
+            alt="OVYRO Logo"
+            className="w-9 h-9 md:w-10 md:h-10 rounded-full object-cover border border-[#e6e3dd] bg-white shadow-sm"
+          />
           <span className="font-semibold tracking-[0.28em] text-sm md:text-base text-[#111015]">
             OVYRO
           </span>

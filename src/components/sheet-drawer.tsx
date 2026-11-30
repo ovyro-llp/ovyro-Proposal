@@ -75,8 +75,12 @@ export function SheetDrawer({ activeSheet, onClose, onOpenSheet }: SheetDrawerPr
       >
         {/* Sheet Header */}
         <div className="flex items-center justify-between px-6 py-4 border-b border-[#e6e3dd] bg-white/95 backdrop-blur-md sticky top-0 z-20">
-          <div className="flex items-center gap-3">
-            <span className="w-2 h-2 rounded-full bg-[#d95f2d] shadow-[0_0_8px_#d95f2d]" />
+          <div className="flex items-center gap-2.5">
+            <img
+              src="/images/ovyro-logo.jpg"
+              alt="OVYRO Logo"
+              className="w-6 h-6 object-contain mix-blend-multiply"
+            />
             <span className="font-mono-apex text-xs uppercase tracking-[0.25em] text-[#5c5866]">
               OVYRO DEEP DIVE //{" "}
               {activeSheet === "architecture" && "Funnel Architecture"}
