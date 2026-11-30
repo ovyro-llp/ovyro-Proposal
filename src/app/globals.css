@@ -27,6 +27,7 @@ html {
   -moz-osx-font-smoothing: grayscale;
   scrollbar-width: thin;
   scrollbar-color: var(--line) var(--void);
+  scroll-snap-type: y mandatory;
 }
 
 body {

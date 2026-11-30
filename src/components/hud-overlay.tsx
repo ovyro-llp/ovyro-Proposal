@@ -9,13 +9,13 @@ interface HudOverlayProps {
   onScrollToProgress: (targetProgress: number) => void;
 }
 
-const STAGES = [
-  { id: "base", label: "Base", target: 0.0, alt: "1,200 M", stageName: "BASE" },
-  { id: "flaw", label: "01 Flaw", target: 0.24, alt: "2,600 M", stageName: "01 TRUST GAP" },
-  { id: "law", label: "02 Law", target: 0.42, alt: "4,100 M", stageName: "02 7-11-4 RULE" },
-  { id: "moat", label: "03 Moat", target: 0.60, alt: "5,800 M", stageName: "03 YOUTUBE MOAT" },
-  { id: "econ", label: "04 Economics", target: 0.78, alt: "7,200 M", stageName: "04 ROI MODEL" },
-  { id: "summit", label: "Summit", target: 0.95, alt: "8,800 M", stageName: "SUMMIT" },
+export const RAD_STAGES = [
+  { id: "overview", label: "Overview", target: 0.0, code: "OVYRO METHOD", metric: "5-LAYER SYSTEM" },
+  { id: "traffic", label: "01 Traffic", target: 0.2, code: "LAYER 01", metric: "5 TRAFFIC CHANNELS" },
+  { id: "rule", label: "02 7-11-4", target: 0.4, code: "LAYER 02", metric: "7 HRS · 11 TOUCHES · 4 LOCS" },
+  { id: "youtube", label: "03 YouTube", target: 0.6, code: "LAYER 03", metric: "OWNED TRUST ENGINE" },
+  { id: "filter", label: "04 Filter", target: 0.8, code: "LAYER 04", metric: "REVENUE GATE & ROI" },
+  { id: "close", label: "05 Close", target: 1.0, code: "LAYER 05", metric: "40-60%+ CLOSE RATE" },
 ];
 
 export function HudOverlay({
@@ -25,17 +25,10 @@ export function HudOverlay({
 }: HudOverlayProps) {
   const p = Math.max(0, Math.min(1, scrollProgress));
 
-  // Determine current active stage
-  let activeIndex = 0;
-  if (p >= 0.88) activeIndex = 5;
-  else if (p >= 0.70) activeIndex = 4;
-  else if (p >= 0.52) activeIndex = 3;
-  else if (p >= 0.34) activeIndex = 2;
-  else if (p >= 0.16) activeIndex = 1;
-  else activeIndex = 0;
-
-  const currentStage = STAGES[activeIndex];
-  const calculatedAltitude = Math.round(1200 + p * 7600).toLocaleString();
+  // Nearest stage index for snap-aligned highlighting
+  let activeIndex = Math.round(p * (RAD_STAGES.length - 1));
+  activeIndex = Math.max(0, Math.min(RAD_STAGES.length - 1, activeIndex));
+  const currentStage = RAD_STAGES[activeIndex];
 
   return (
     <>
@@ -101,10 +94,10 @@ export function HudOverlay({
       </header>
 
       {/* ---------------------------------------------------- */}
-      {/* Right Altitude Rail */}
+      {/* Right RAD Funnel Layer Rail */}
       {/* ---------------------------------------------------- */}
-      <nav className="fixed right-6 md:right-10 top-1/2 -translate-y-1/2 z-20 hidden lg:flex flex-col items-end gap-3 font-mono-apex text-[10px] uppercase tracking-[0.25em] text-[#8c8896] pointer-events-auto">
-        {STAGES.map((s, idx) => {
+      <nav className="fixed right-6 md:right-10 top-1/2 -translate-y-1/2 z-20 hidden lg:flex flex-col items-end gap-3.5 font-mono-apex text-[10px] uppercase tracking-[0.24em] text-[#8c8896] pointer-events-auto">
+        {RAD_STAGES.map((s, idx) => {
           const isActive = activeIndex === idx;
           return (
             <button
@@ -116,7 +109,7 @@ export function HudOverlay({
             >
               <span
                 className={`transition-all duration-300 ${
-                  isActive ? "opacity-100" : "opacity-0 group-hover:opacity-70"
+                  isActive ? "opacity-100" : "opacity-0 group-hover:opacity-80"
                 }`}
               >
                 {s.label}
@@ -134,16 +127,16 @@ export function HudOverlay({
       </nav>
 
       {/* ---------------------------------------------------- */}
-      {/* Bottom HUD Telemetry Ribbon */}
+      {/* Bottom RAD Funnel Telemetry Ribbon */}
       {/* ---------------------------------------------------- */}
       <div className="fixed bottom-5 sm:bottom-6 left-0 right-0 z-20 flex justify-center pointer-events-none px-4">
-        <div className="inline-flex items-center gap-2 sm:gap-3 px-3.5 sm:px-4 py-1.5 sm:py-2 rounded-full border border-[#e6e3dd] bg-white/90 backdrop-blur-md font-mono-apex text-[9px] sm:text-[11px] uppercase tracking-[0.16em] sm:tracking-[0.24em] text-[#5c5866] pointer-events-auto whitespace-nowrap shadow-[0_4px_20px_rgba(0,0,0,0.06)]">
-          <span className="text-[#111015] font-medium">ALT {calculatedAltitude} M</span>
+        <div className="inline-flex items-center gap-2 sm:gap-3 px-3.5 sm:px-4 py-1.5 sm:py-2 rounded-full border border-[#e6e3dd] bg-white/90 backdrop-blur-md font-mono-apex text-[9px] sm:text-[11px] uppercase tracking-[0.16em] sm:tracking-[0.22em] text-[#5c5866] pointer-events-auto whitespace-nowrap shadow-[0_4px_20px_rgba(0,0,0,0.06)]">
+          <span className="text-[#d95f2d] font-semibold">{currentStage.code}</span>
           <span className="text-[#e6e3dd]">·</span>
-          <span className="text-[#d95f2d] font-medium">{currentStage.stageName}</span>
-          <span className="text-[#e6e3dd]">·</span>
-          <span className="text-[#8c8896]">
-            {p > 0.92 ? "AT SUMMIT" : "SCROLL TO ASCEND"}
+          <span className="text-[#111015] font-medium">{currentStage.metric}</span>
+          <span className="hidden sm:inline text-[#e6e3dd]">·</span>
+          <span className="hidden sm:inline text-[#8c8896]">
+            {activeIndex < RAD_STAGES.length - 1 ? "SCROLL TO NEXT LAYER" : "READY TO DEPLOY"}
           </span>
         </div>
       </div>
