@@ -3,20 +3,20 @@
 @tailwind utilities;
 
 :root {
-  --void: #08070a;
-  --obsidian: #100e13;
-  --line: #232028;
-  --line-soft: rgba(237, 234, 230, 0.08);
-  --snow: #edeae6;
-  --mist: #bfb8c1;
-  --ember: #e0794f;
-  --ember-soft: rgba(224, 121, 79, 0.55);
-  --ember-glow: rgba(224, 121, 79, 0.15);
-  --primary: #e0794f;
-  --canvas: #08070a;
-  --surface: #100e13;
-  --hairline: #232028;
-  --ink: #edeae6;
+  --void: #f8f7f5;
+  --obsidian: #ffffff;
+  --line: #e6e3dd;
+  --line-soft: rgba(0, 0, 0, 0.06);
+  --snow: #111015;
+  --mist: #5c5866;
+  --ember: #d95f2d;
+  --ember-soft: rgba(217, 95, 45, 0.25);
+  --ember-glow: rgba(217, 95, 45, 0.12);
+  --primary: #d95f2d;
+  --canvas: #f8f7f5;
+  --surface: #ffffff;
+  --hairline: #e6e3dd;
+  --ink: #111015;
 }
 
 html {
@@ -38,10 +38,10 @@ body {
 
 ::selection {
   background: var(--ember);
-  color: var(--void);
+  color: #ffffff;
 }
 
-/* Subtle apex scrollbar */
+/* Subtle clean scrollbar */
 ::-webkit-scrollbar {
   width: 5px;
   height: 5px;
@@ -57,7 +57,7 @@ body {
   background: var(--ember);
 }
 
-/* Apex Monospace typography */
+/* Monospace typography */
 .font-mono-apex {
   font-family: 'IBM Plex Mono', ui-monospace, Menlo, Monaco, Consolas, monospace;
 }
@@ -72,33 +72,32 @@ body {
   z-index: 1;
 }
 
-/* Glass & Sheet styles */
+/* Light Theme Glass & Sheet styles */
 .apex-sheet {
-  background: rgba(16, 14, 19, 0.94);
+  background: rgba(251, 250, 248, 0.98);
   backdrop-filter: blur(24px);
   -webkit-backdrop-filter: blur(24px);
   border-left: 1px solid var(--line);
-  box-shadow: -20px 0 60px rgba(0, 0, 0, 0.8);
+  box-shadow: -20px 0 60px rgba(0, 0, 0, 0.12);
 }
 
 .apex-card {
-  background: rgba(16, 14, 19, 0.85);
+  background: #ffffff;
   border: 1px solid var(--line);
   border-radius: 12px;
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.03);
   transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .apex-card:hover {
-  border-color: rgba(224, 121, 79, 0.45);
-  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.6), 0 0 30px rgba(224, 121, 79, 0.08);
+  border-color: rgba(217, 95, 45, 0.45);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08), 0 0 20px rgba(217, 95, 45, 0.06);
 }
 
 /* Button & interactive pills */
 .apex-button-primary {
-  background: var(--snow);
-  color: var(--void);
+  background: #111015;
+  color: #ffffff;
   font-family: 'IBM Plex Mono', monospace;
   font-size: 0.72rem;
   font-weight: 500;
@@ -110,17 +109,18 @@ body {
   display: inline-flex;
   align-items: center;
   gap: 0.6rem;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.1);
 }
 
 .apex-button-primary:hover {
-  background: #ffffff;
+  background: #25232d;
   transform: translateY(-1px);
-  box-shadow: 0 0 25px rgba(237, 234, 230, 0.25);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.18);
 }
 
 .apex-button-secondary {
-  background: rgba(16, 14, 19, 0.6);
-  color: var(--snow);
+  background: rgba(255, 255, 255, 0.85);
+  color: #111015;
   font-family: 'IBM Plex Mono', monospace;
   font-size: 0.72rem;
   letter-spacing: 0.22em;
@@ -134,18 +134,21 @@ body {
   display: inline-flex;
   align-items: center;
   gap: 0.6rem;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
 }
 
 .apex-button-secondary:hover {
   border-color: var(--ember);
-  color: var(--snow);
-  background: rgba(224, 121, 79, 0.08);
+  color: var(--ember);
+  background: #ffffff;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(217, 95, 45, 0.1);
 }
 
-/* Smooth fade-in keyframes */
+/* Smooth pulse keyframes */
 @keyframes apexPulse {
-  0%, 100% { opacity: 0.6; transform: scale(1); }
-  50% { opacity: 1; transform: scale(1.05); }
+  0%, 100% { opacity: 0.7; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.08); }
 }
 
 .animate-apex-pulse {

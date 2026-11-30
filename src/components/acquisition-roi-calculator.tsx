@@ -451,19 +451,19 @@ export function AcquisitionRoiCalculator() {
   const isProfitable = metrics.netProfit >= 0;
 
   return (
-    <section id="roi-calculator" className="py-24 sm:py-32 relative border-b border-white/10 text-white">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-12">
+    <section id="roi-calculator" className="py-8 relative text-[#111015]">
+      <div className="max-w-7xl mx-auto">
         {/* Header */}
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
           <div className="max-w-3xl">
-            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-xs font-mono font-bold uppercase tracking-wider mb-3">
+            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded bg-emerald-500/10 border border-emerald-500/30 text-emerald-700 text-xs font-mono-apex font-bold uppercase tracking-wider mb-3">
               <Calculator className="w-3.5 h-3.5" />
               <span>Financial Economics · Interactive Model</span>
             </div>
-            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white tracking-tight">
+            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-semibold text-[#111015] tracking-tight">
               Acquisition &amp; ROI Forecast Calculator
             </h2>
-            <p className="mt-3 text-base sm:text-lg text-slate-300 leading-relaxed">
+            <p className="mt-3 text-base sm:text-lg text-[#5c5866] leading-relaxed">
               Model client volume, consultation flow, gross revenue, and net contribution based on your industry economics and OVYRO 7-11-4 conversion mechanics.
             </p>
           </div>
@@ -472,18 +472,18 @@ export function AcquisitionRoiCalculator() {
           <div className="flex items-center gap-3 shrink-0 self-start md:self-auto">
             <button
               onClick={handleResetBaseline}
-              className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg border border-white/10 bg-white/[0.04] hover:bg-white/[0.08] text-slate-300 hover:text-white text-xs font-mono font-bold transition shadow-sm backdrop-blur-md"
+              className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg border border-[#e6e3dd] bg-white hover:bg-[#f8f7f5] text-[#5c5866] hover:text-[#111015] text-xs font-mono font-bold transition shadow-sm backdrop-blur-md"
               title="Reset to industry standard baseline"
             >
               <RotateCcw className="w-3.5 h-3.5" />
               <span>Reset Baseline</span>
             </button>
 
-            <div className="flex items-center gap-1 p-1 bg-white/[0.04] rounded-lg border border-white/10 backdrop-blur-md">
+            <div className="flex items-center gap-1 p-1 bg-[#f3f1ec] rounded-lg border border-[#e6e3dd]">
               <button
                 onClick={() => handleCurrencyChange("INR")}
                 className={`px-3 py-1.5 rounded text-xs font-mono font-bold transition ${
-                  currency === "INR" ? "bg-indigo-600 text-white shadow-[0_0_12px_rgba(99,102,241,0.5)]" : "text-slate-400 hover:text-white"
+                  currency === "INR" ? "bg-[#111015] text-white shadow-sm" : "text-[#5c5866] hover:text-[#111015]"
                 }`}
               >
                 INR (₹)
@@ -491,7 +491,7 @@ export function AcquisitionRoiCalculator() {
               <button
                 onClick={() => handleCurrencyChange("USD")}
                 className={`px-3 py-1.5 rounded text-xs font-mono font-bold transition ${
-                  currency === "USD" ? "bg-indigo-600 text-white shadow-[0_0_12px_rgba(99,102,241,0.5)]" : "text-slate-400 hover:text-white"
+                  currency === "USD" ? "bg-[#111015] text-white shadow-sm" : "text-[#5c5866] hover:text-[#111015]"
                 }`}
               >
                 USD ($)
@@ -508,14 +508,14 @@ export function AcquisitionRoiCalculator() {
               onClick={() => handleIndustryChange(ind.id)}
               className={`p-4 rounded-xl border text-left transition-all ${
                 selectedIndustry === ind.id
-                  ? "bg-white/[0.12] border-indigo-400/60 shadow-[0_0_20px_rgba(99,102,241,0.25)] ring-1 ring-indigo-400/40 text-white"
-                  : "bg-white/[0.03] border-white/10 hover:bg-white/[0.06] text-slate-400 hover:text-white"
+                  ? "bg-white border-[#d95f2d] shadow-md ring-1 ring-[#d95f2d]/30 text-[#111015]"
+                  : "bg-[#f8f7f5] border-[#e6e3dd] hover:bg-white text-[#5c5866] hover:text-[#111015]"
               }`}
             >
-              <div className="text-[10px] font-mono font-bold uppercase tracking-wider text-slate-400 mb-1">
+              <div className="text-[10px] font-mono font-bold uppercase tracking-wider text-[#8c8896] mb-1">
                 {ind.badge}
               </div>
-              <div className="font-bold text-xs sm:text-sm text-white leading-snug">
+              <div className="font-semibold text-xs sm:text-sm text-[#111015] leading-snug">
                 {ind.name}
               </div>
             </button>
@@ -525,21 +525,21 @@ export function AcquisitionRoiCalculator() {
         {/* Main Calculator Grid (Input Sliders + Real-Time Result Cards) */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
           {/* Controls Column (7 cols) */}
-          <div className="lg:col-span-7 space-y-6 bg-[#0e111a]/90 backdrop-blur-xl p-6 sm:p-8 rounded-2xl border border-white/10 shadow-[0_20px_50px_rgba(0,0,0,0.5)]">
-            <div className="flex items-center justify-between border-b border-white/10 pb-4">
-              <h3 className="font-bold text-base sm:text-lg text-white">
+          <div className="lg:col-span-7 space-y-6 bg-white p-6 sm:p-8 rounded-2xl border border-[#e6e3dd] shadow-sm">
+            <div className="flex items-center justify-between border-b border-[#e6e3dd] pb-4">
+              <h3 className="font-semibold text-base sm:text-lg text-[#111015]">
                 Model Inputs ({activeInd.name})
               </h3>
-              <span className="text-xs font-mono font-semibold text-slate-400">
+              <span className="text-xs font-mono font-semibold text-[#8c8896]">
                 Adjust sliders or click presets
               </span>
             </div>
 
             {/* Monthly Media Budget */}
             <div>
-              <div className="flex items-center justify-between text-xs font-bold text-slate-300 mb-2">
+              <div className="flex items-center justify-between text-xs font-semibold text-[#2a2730] mb-2">
                 <span>Monthly Media &amp; Ad Budget</span>
-                <span className="text-cyan-400 font-mono text-sm sm:text-base">
+                <span className="text-[#d95f2d] font-mono-apex text-sm sm:text-base">
                   {formatMoney(budget)}
                 </span>
               </div>
@@ -550,8 +550,8 @@ export function AcquisitionRoiCalculator() {
                     onClick={() => setBudget(preset)}
                     className={`text-xs font-mono px-2.5 py-1 rounded-md font-semibold border transition ${
                       budget === preset
-                        ? "bg-indigo-600 text-white border-indigo-500 shadow-[0_0_10px_rgba(99,102,241,0.5)]"
-                        : "bg-white/[0.04] border-white/10 text-slate-400 hover:text-white"
+                        ? "bg-[#d95f2d] text-white border-[#d95f2d] shadow-sm"
+                        : "bg-[#f8f7f5] border-[#e6e3dd] text-[#5c5866] hover:text-[#111015]"
                     }`}
                   >
                     {formatMoney(preset)}
@@ -565,9 +565,9 @@ export function AcquisitionRoiCalculator() {
                 step={baseline.budgetStep}
                 value={budget}
                 onChange={(e) => setBudget(parseInt(e.target.value) || 0)}
-                className="w-full h-2.5 bg-white/10 rounded-lg appearance-none cursor-pointer accent-indigo-500"
+                className="w-full h-2.5 bg-[#f0ede6] rounded-lg appearance-none cursor-pointer accent-[#d95f2d]"
               />
-              <div className="flex justify-between text-[11px] text-slate-400 mt-1 font-mono">
+              <div className="flex justify-between text-[11px] text-[#8c8896] mt-1 font-mono-apex">
                 <span>{formatMoney(baseline.budgetMin)} (Test)</span>
                 <span>{formatMoney(Math.round((baseline.budgetMin + baseline.budgetMax) / 2))} (Scale)</span>
                 <span>{formatMoney(baseline.budgetMax)} (Aggressive)</span>
@@ -575,10 +575,10 @@ export function AcquisitionRoiCalculator() {
             </div>
 
             {/* Cost Per Lead (CPL) */}
-            <div className="pt-4 border-t border-white/10">
-              <div className="flex items-center justify-between text-xs font-bold text-slate-300 mb-2">
+            <div className="pt-4 border-t border-[#e6e3dd]">
+              <div className="flex items-center justify-between text-xs font-semibold text-[#2a2730] mb-2">
                 <span>Cost Per Lead ({activeInd.leadLabel})</span>
-                <span className="text-cyan-400 font-mono text-sm sm:text-base">
+                <span className="text-[#d95f2d] font-mono-apex text-sm sm:text-base">
                   {formatMoney(cpl)}
                 </span>
               </div>
@@ -589,8 +589,8 @@ export function AcquisitionRoiCalculator() {
                     onClick={() => setCpl(preset)}
                     className={`text-xs font-mono px-2.5 py-1 rounded-md font-semibold border transition ${
                       cpl === preset
-                        ? "bg-indigo-600 text-white border-indigo-500 shadow-[0_0_10px_rgba(99,102,241,0.5)]"
-                        : "bg-white/[0.04] border-white/10 text-slate-400 hover:text-white"
+                        ? "bg-[#d95f2d] text-white border-[#d95f2d] shadow-sm"
+                        : "bg-[#f8f7f5] border-[#e6e3dd] text-[#5c5866] hover:text-[#111015]"
                     }`}
                   >
                     {formatMoney(preset)}
@@ -604,9 +604,9 @@ export function AcquisitionRoiCalculator() {
                 step={baseline.cplStep}
                 value={cpl}
                 onChange={(e) => setCpl(parseInt(e.target.value) || baseline.cplMin)}
-                className="w-full h-2.5 bg-white/10 rounded-lg appearance-none cursor-pointer accent-indigo-500"
+                className="w-full h-2.5 bg-[#f0ede6] rounded-lg appearance-none cursor-pointer accent-[#d95f2d]"
               />
-              <div className="flex justify-between text-[11px] text-slate-400 mt-1 font-mono">
+              <div className="flex justify-between text-[11px] text-[#8c8896] mt-1 font-mono-apex">
                 <span>{formatMoney(baseline.cplMin)}</span>
                 <span>Baseline Target: {formatMoney(baseline.defaultCpl)}</span>
                 <span>{formatMoney(baseline.cplMax)}</span>
@@ -614,11 +614,11 @@ export function AcquisitionRoiCalculator() {
             </div>
 
             {/* 7-11-4 Pre-Education & Show-up Rates */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 pt-4 border-t border-white/10">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 pt-4 border-t border-[#e6e3dd]">
               <div>
-                <div className="flex items-center justify-between text-xs font-bold text-slate-300 mb-2">
+                <div className="flex items-center justify-between text-xs font-semibold text-[#2a2730] mb-2">
                   <span>7-11-4 YouTube Binge %</span>
-                  <span className="text-emerald-400 font-mono font-bold">{qualPct}%</span>
+                  <span className="text-emerald-700 font-mono-apex font-bold">{qualPct}%</span>
                 </div>
                 <input
                   type="range"
@@ -627,17 +627,17 @@ export function AcquisitionRoiCalculator() {
                   step={5}
                   value={qualPct}
                   onChange={(e) => setQualPct(parseInt(e.target.value))}
-                  className="w-full h-2 bg-white/10 rounded-lg appearance-none cursor-pointer accent-emerald-400"
+                  className="w-full h-2 bg-[#f0ede6] rounded-lg appearance-none cursor-pointer accent-emerald-600"
                 />
-                <span className="text-[10px] text-slate-400 block mt-1">
+                <span className="text-[10px] text-[#8c8896] block mt-1">
                   % of leads consuming 3+ hours of authority content
                 </span>
               </div>
 
               <div>
-                <div className="flex items-center justify-between text-xs font-bold text-slate-300 mb-2">
+                <div className="flex items-center justify-between text-xs font-semibold text-[#2a2730] mb-2">
                   <span>Pre-Sold Call Show-Up %</span>
-                  <span className="text-emerald-400 font-mono font-bold">{showupRate}%</span>
+                  <span className="text-emerald-700 font-mono-apex font-bold">{showupRate}%</span>
                 </div>
                 <input
                   type="range"
@@ -646,20 +646,20 @@ export function AcquisitionRoiCalculator() {
                   step={5}
                   value={showupRate}
                   onChange={(e) => setShowupRate(parseInt(e.target.value))}
-                  className="w-full h-2 bg-white/10 rounded-lg appearance-none cursor-pointer accent-emerald-400"
+                  className="w-full h-2 bg-[#f0ede6] rounded-lg appearance-none cursor-pointer accent-emerald-600"
                 />
-                <span className="text-[10px] text-slate-400 block mt-1">
+                <span className="text-[10px] text-[#8c8896] block mt-1">
                   Show-up rate for pre-educated candidates
                 </span>
               </div>
             </div>
 
             {/* Close Rate & Deal Value */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 pt-4 border-t border-white/10">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 pt-4 border-t border-[#e6e3dd]">
               <div>
-                <div className="flex items-center justify-between text-xs font-bold text-slate-300 mb-2">
+                <div className="flex items-center justify-between text-xs font-semibold text-[#2a2730] mb-2">
                   <span>Consultation Close Rate</span>
-                  <span className="text-cyan-400 font-mono font-bold">{closeRate}%</span>
+                  <span className="text-[#d95f2d] font-mono-apex font-bold">{closeRate}%</span>
                 </div>
                 <input
                   type="range"
@@ -668,17 +668,17 @@ export function AcquisitionRoiCalculator() {
                   step={5}
                   value={closeRate}
                   onChange={(e) => setCloseRate(parseInt(e.target.value))}
-                  className="w-full h-2 bg-white/10 rounded-lg appearance-none cursor-pointer accent-cyan-400"
+                  className="w-full h-2 bg-[#f0ede6] rounded-lg appearance-none cursor-pointer accent-[#d95f2d]"
                 />
-                <span className="text-[10px] text-slate-400 block mt-1">
+                <span className="text-[10px] text-[#8c8896] block mt-1">
                   Pre-educated 20-min enrollment close
                 </span>
               </div>
 
               <div>
-                <div className="flex items-center justify-between text-xs font-bold text-slate-300 mb-2">
+                <div className="flex items-center justify-between text-xs font-semibold text-[#2a2730] mb-2">
                   <span>{activeInd.dealValueLabel}</span>
-                  <span className="text-cyan-400 font-mono font-bold">{formatMoney(aov)}</span>
+                  <span className="text-[#d95f2d] font-mono-apex font-bold">{formatMoney(aov)}</span>
                 </div>
                 <input
                   type="range"
@@ -687,19 +687,19 @@ export function AcquisitionRoiCalculator() {
                   step={baseline.aovStep}
                   value={aov}
                   onChange={(e) => setAov(parseInt(e.target.value) || baseline.aovMin)}
-                  className="w-full h-2 bg-white/10 rounded-lg appearance-none cursor-pointer accent-cyan-400"
+                  className="w-full h-2 bg-[#f0ede6] rounded-lg appearance-none cursor-pointer accent-[#d95f2d]"
                 />
-                <span className="text-[10px] text-slate-400 block mt-1">
+                <span className="text-[10px] text-[#8c8896] block mt-1">
                   Contract / Client average value
                 </span>
               </div>
             </div>
 
             {/* Operating Margin */}
-            <div className="pt-4 border-t border-white/10">
-              <div className="flex items-center justify-between text-xs font-bold text-slate-300 mb-2">
+            <div className="pt-4 border-t border-[#e6e3dd]">
+              <div className="flex items-center justify-between text-xs font-semibold text-[#2a2730] mb-2">
                 <span>Gross Operating Margin %</span>
-                <span className="text-slate-400 font-mono font-bold">{marginPct}%</span>
+                <span className="text-[#5c5866] font-mono-apex font-bold">{marginPct}%</span>
               </div>
               <input
                 type="range"
@@ -708,9 +708,9 @@ export function AcquisitionRoiCalculator() {
                 step={5}
                 value={marginPct}
                 onChange={(e) => setMarginPct(parseInt(e.target.value))}
-                className="w-full h-2 bg-white/10 rounded-lg appearance-none cursor-pointer accent-indigo-500"
+                className="w-full h-2 bg-[#f0ede6] rounded-lg appearance-none cursor-pointer accent-[#d95f2d]"
               />
-              <span className="text-[10px] text-slate-400 block mt-1">
+              <span className="text-[10px] text-[#8c8896] block mt-1">
                 Gross margin before customer acquisition costs
               </span>
             </div>
@@ -722,7 +722,7 @@ export function AcquisitionRoiCalculator() {
             <div
               className={`p-6 sm:p-8 rounded-2xl shadow-[0_20px_50px_rgba(0,0,0,0.6)] backdrop-blur-xl relative overflow-hidden transition-colors border ${
                 isProfitable
-                  ? "bg-gradient-to-br from-indigo-950/80 to-[#0e111a] border-indigo-500/30 text-white"
+                  ? "bg-gradient-to-br from-[#111015] to-[#1e1b26] border-[#111015] text-white"
                   : "bg-red-950/80 border-red-500/30 text-white"
               }`}
             >
@@ -787,54 +787,54 @@ export function AcquisitionRoiCalculator() {
             </div>
 
             {/* Volume Throughput Card */}
-            <div className="p-6 rounded-2xl bg-[#0e111a]/90 backdrop-blur-xl border border-white/10 shadow-lg space-y-4">
-              <div className="text-xs font-mono font-bold uppercase tracking-wider text-slate-400 pb-2 border-b border-white/10 flex items-center justify-between">
+            <div className="p-6 rounded-2xl bg-white border border-[#e6e3dd] shadow-sm space-y-4">
+              <div className="text-xs font-mono font-bold uppercase tracking-wider text-[#8c8896] pb-2 border-b border-[#e6e3dd] flex items-center justify-between">
                 <span>Monthly Funnel Throughput</span>
-                <span className="text-[10px] text-slate-500 font-normal">Calibrated Model</span>
+                <span className="text-[10px] text-[#8c8896] font-normal">Calibrated Model</span>
               </div>
 
               <div className="flex items-center justify-between text-xs sm:text-sm">
-                <span className="text-slate-300">{activeInd.leadLabel}:</span>
-                <span className="font-extrabold text-white font-mono text-base">
+                <span className="text-[#5c5866]">{activeInd.leadLabel}:</span>
+                <span className="font-bold text-[#111015] font-mono-apex text-base">
                   {Math.round(metrics.totalLeads).toLocaleString()}
                 </span>
               </div>
 
               <div className="flex items-center justify-between text-xs sm:text-sm">
-                <span className="text-slate-300">{activeInd.callLabel} Attended:</span>
-                <span className="font-extrabold text-cyan-400 font-mono text-base">
+                <span className="text-[#5c5866]">{activeInd.callLabel} Attended:</span>
+                <span className="font-extrabold text-[#d95f2d] font-mono-apex text-base">
                   {metrics.totalCalls.toFixed(1)}
                 </span>
               </div>
 
               <div className="flex items-center justify-between text-xs sm:text-sm">
-                <span className="text-slate-300">{activeInd.dealLabel} Closed:</span>
-                <span className="font-extrabold text-emerald-400 font-mono text-base">
+                <span className="text-[#5c5866]">{activeInd.dealLabel} Closed:</span>
+                <span className="font-bold text-emerald-700 font-mono-apex text-base">
                   {metrics.totalDeals.toFixed(1)}
                 </span>
               </div>
 
-              <div className="flex items-center justify-between text-xs sm:text-sm pt-2 border-t border-white/10">
-                <span className="font-bold text-white">Projected Gross Revenue:</span>
-                <span className="font-black text-white font-mono text-base sm:text-lg">
+              <div className="flex items-center justify-between text-xs sm:text-sm pt-2 border-t border-[#e6e3dd]">
+                <span className="font-semibold text-[#111015]">Projected Gross Revenue:</span>
+                <span className="font-bold text-[#111015] font-mono-apex text-base sm:text-lg">
                   {formatMoney(metrics.grossRevenue)}
                 </span>
               </div>
             </div>
 
             {/* Break-Even Intelligence Card */}
-            <div className="p-5 rounded-xl bg-white/[0.03] border border-white/10 backdrop-blur-md text-xs text-slate-300">
-              <div className="font-bold text-sm text-white mb-1.5 flex items-center gap-1.5">
+            <div className="p-5 rounded-xl bg-white border border-[#e6e3dd] shadow-sm text-xs text-[#5c5866]">
+              <div className="font-semibold text-sm text-[#111015] mb-1.5 flex items-center gap-1.5">
                 <Target className="w-4 h-4 text-cyan-400 shrink-0" />
                 <span>
                   Break-Even Threshold: {metrics.breakEvenDeals.toFixed(1)} {activeInd.dealLabel}
                 </span>
               </div>
-              <p className="leading-relaxed text-slate-300">
+              <p className="leading-relaxed text-[#5c5866]">
                 At an average deal value of{" "}
-                <strong className="text-white">{formatMoney(aov, { full: true })}</strong> and a{" "}
-                <strong className="text-white">{marginPct}%</strong> contribution margin (
-                <strong className="text-white">
+                <strong className="text-[#111015]">{formatMoney(aov, { full: true })}</strong> and a{" "}
+                <strong className="text-[#111015]">{marginPct}%</strong> contribution margin (
+                <strong className="text-[#111015]">
                   {formatMoney(metrics.perDealContribution, { full: true })}
                 </strong>{" "}
                 net contribution per deal), just{" "}
@@ -846,12 +846,12 @@ export function AcquisitionRoiCalculator() {
             </div>
 
             {/* The 7-11-4 Compounding Edge */}
-            <div className="p-5 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-xs text-emerald-200 backdrop-blur-md">
-              <div className="font-bold text-sm text-emerald-300 mb-1 flex items-center gap-1.5">
-                <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
+            <div className="p-5 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-xs text-emerald-900">
+              <div className="font-bold text-sm text-emerald-800 mb-1 flex items-center gap-1.5">
+                <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
                 <span>The 7-11-4 Authority Compounding Edge:</span>
               </div>
-              <p className="leading-relaxed text-slate-200">
+              <p className="leading-relaxed text-emerald-900">
                 Because prospects consume 7+ hours of YouTube content before the sales interaction, you capture{" "}
                 <strong className="text-emerald-400 font-bold font-mono">
                   {formatMoney(metrics.profitLift, { forceSign: true })} additional net contribution
@@ -863,17 +863,17 @@ export function AcquisitionRoiCalculator() {
         </div>
 
         {/* Live CPL Sensitivity Matrix Table */}
-        <div className="mt-12 bg-[#0e111a]/90 backdrop-blur-xl rounded-2xl border border-white/10 shadow-[0_20px_50px_rgba(0,0,0,0.5)] p-6 sm:p-8">
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-6 pb-4 border-b border-white/10">
+        <div className="mt-12 bg-white rounded-2xl border border-[#e6e3dd] shadow-sm p-6 sm:p-8">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-6 pb-4 border-b border-[#e6e3dd]">
             <div>
-              <h3 className="font-bold text-lg text-white">
+              <h3 className="font-semibold text-lg text-[#111015]">
                 Cost Per Lead (CPL) Sensitivity Matrix
               </h3>
-              <p className="text-xs text-slate-400 mt-0.5">
+              <p className="text-xs text-[#8c8896] mt-0.5">
                 Evaluates volume, consultation capacity, and net financial return across 3 acquisition cost scenarios for {activeInd.name}.
               </p>
             </div>
-            <span className="text-xs font-mono font-semibold px-2.5 py-1 bg-white/[0.04] rounded border border-white/10 text-slate-300 shrink-0 self-start sm:self-auto">
+            <span className="text-xs font-mono font-semibold px-2.5 py-1 bg-[#f8f7f5] rounded border border-[#e6e3dd] text-[#5c5866] shrink-0 self-start sm:self-auto">
               Live Scenarios
             </span>
           </div>
@@ -881,7 +881,7 @@ export function AcquisitionRoiCalculator() {
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs sm:text-sm">
               <thead>
-                <tr className="border-b border-white/10 text-slate-400 font-mono text-[11px] uppercase tracking-wider">
+                <tr className="border-b border-[#e6e3dd] text-[#8c8896] font-mono text-[11px] uppercase tracking-wider">
                   <th className="py-3 px-3">Acquisition Scenario</th>
                   <th className="py-3 px-3">Cost / Lead</th>
                   <th className="py-3 px-3">Inquiries</th>
@@ -892,37 +892,37 @@ export function AcquisitionRoiCalculator() {
                   <th className="py-3 px-3">ROAS</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-white/5">
+              <tbody className="divide-y divide-[#e6e3dd]">
                 {sensitivityScenarios.map((row) => {
                   const rowProfitable = row.netProfit >= 0;
                   return (
-                    <tr key={row.tierLabel} className="hover:bg-white/[0.03] transition">
-                      <td className="py-3.5 px-3 font-semibold text-white">
+                    <tr key={row.tierLabel} className="hover:bg-[#f8f7f5] transition">
+                      <td className="py-3.5 px-3 font-semibold text-[#111015]">
                         {row.tierLabel}
                       </td>
                       <td className="py-3.5 px-3 font-mono font-bold text-cyan-400">
                         {formatMoney(row.cpl)}
                       </td>
-                      <td className="py-3.5 px-3 font-mono text-slate-300">
+                      <td className="py-3.5 px-3 font-mono-apex text-[#5c5866]">
                         {Math.round(row.totalLeads).toLocaleString()}
                       </td>
-                      <td className="py-3.5 px-3 font-mono text-slate-300">
+                      <td className="py-3.5 px-3 font-mono-apex text-[#5c5866]">
                         {row.totalCalls.toFixed(1)}
                       </td>
-                      <td className="py-3.5 px-3 font-mono font-bold text-white">
+                      <td className="py-3.5 px-3 font-mono-apex font-bold text-[#111015]">
                         {row.totalDeals.toFixed(1)}
                       </td>
-                      <td className="py-3.5 px-3 font-mono font-semibold text-white">
+                      <td className="py-3.5 px-3 font-mono font-semibold text-[#111015]">
                         {formatMoney(row.grossRevenue)}
                       </td>
                       <td
                         className={`py-3.5 px-3 font-mono font-black ${
-                          rowProfitable ? "text-emerald-400" : "text-rose-400"
+                          rowProfitable ? "text-emerald-700" : "text-red-600"
                         }`}
                       >
                         {formatMoney(row.netProfit, { forceSign: true })}
                       </td>
-                      <td className="py-3.5 px-3 font-mono font-bold text-slate-400">
+                      <td className="py-3.5 px-3 font-mono-apex font-bold text-[#5c5866]">
                         {row.roas.toFixed(1)}×
                       </td>
                     </tr>
@@ -937,7 +937,7 @@ export function AcquisitionRoiCalculator() {
         <div className="mt-8">
           <button
             onClick={() => setShowFormulas(!showFormulas)}
-            className="w-full flex items-center justify-between p-4 bg-white/[0.03] backdrop-blur-md rounded-xl border border-white/10 text-left text-xs font-mono font-semibold text-slate-300 hover:text-white transition shadow-sm"
+            className="w-full flex items-center justify-between p-4 bg-white rounded-xl border border-[#e6e3dd] text-left text-xs font-mono-apex font-semibold text-[#5c5866] hover:text-[#111015] transition shadow-sm"
           >
             <div className="flex items-center gap-2">
               <HelpCircle className="w-4 h-4 text-cyan-400" />
@@ -947,33 +947,33 @@ export function AcquisitionRoiCalculator() {
           </button>
 
           {showFormulas && (
-            <div className="mt-3 p-6 bg-[#0a0d14] rounded-xl border border-white/10 shadow-xl text-xs text-slate-300 space-y-4">
-              <div className="font-bold text-sm text-white pb-2 border-b border-white/10 font-mono">
+            <div className="mt-3 p-6 bg-[#f8f7f5] rounded-xl border border-[#e6e3dd] shadow-sm text-xs text-[#5c5866] space-y-4">
+              <div className="font-semibold text-sm text-[#111015] pb-2 border-b border-[#e6e3dd] font-mono">
                 Formula Specifications &amp; Unit Economics Audit
               </div>
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4 font-mono text-[11px]">
-                <div className="p-3 rounded-lg bg-white/[0.03] border border-white/10 space-y-1">
+                <div className="p-3 rounded-lg bg-white border border-[#e6e3dd] space-y-1">
                   <div className="font-bold text-cyan-400">1. Volume Generation:</div>
                   <div>Inquiries = Budget ÷ Cost Per Lead</div>
                   <div>Pre-Sold Leads = Inquiries × (Binge% ÷ 100)</div>
                   <div>Cold Leads = Inquiries × (1 - Binge% ÷ 100)</div>
                 </div>
 
-                <div className="p-3 rounded-lg bg-white/[0.03] border border-white/10 space-y-1">
+                <div className="p-3 rounded-lg bg-white border border-[#e6e3dd] space-y-1">
                   <div className="font-bold text-cyan-400">2. Consultation Flow:</div>
                   <div>Pre-Sold Calls = Pre-Sold Leads × {activeInd.preBookRate}% booking × Show-Up%</div>
                   <div>Cold Calls = Cold Leads × {activeInd.coldBookRate}% booking × {activeInd.coldShowup}% show-up</div>
                   <div>Total Attended = Pre-Sold Calls + Cold Calls</div>
                 </div>
 
-                <div className="p-3 rounded-lg bg-white/[0.03] border border-white/10 space-y-1">
+                <div className="p-3 rounded-lg bg-white border border-[#e6e3dd] space-y-1">
                   <div className="font-bold text-cyan-400">3. Conversions &amp; Revenue:</div>
                   <div>Deals Closed = (Pre-Sold Calls × Close%) + (Cold Calls × {activeInd.coldCloseRate}%)</div>
                   <div>Gross Revenue = Deals Closed × Average Deal Value</div>
                 </div>
 
-                <div className="p-3 rounded-lg bg-white/[0.03] border border-white/10 space-y-1">
+                <div className="p-3 rounded-lg bg-white border border-[#e6e3dd] space-y-1">
                   <div className="font-bold text-cyan-400">4. Net Profit &amp; Break-Even:</div>
                   <div>Gross Contribution = Gross Revenue × Margin%</div>
                   <div>Net Profit = Gross Contribution - Media Budget</div>
@@ -981,7 +981,7 @@ export function AcquisitionRoiCalculator() {
                 </div>
               </div>
 
-              <p className="text-[11px] text-slate-400 leading-relaxed pt-2">
+              <p className="text-[11px] text-[#8c8896] leading-relaxed pt-2">
                 Note: Cold conversion parameters reflect standard uneducated paid traffic baselines ({activeInd.coldBookRate}% booking rate, {activeInd.coldShowup}% show-up, {activeInd.coldCloseRate}% close rate). The OVYRO 7-11-4 engine elevates prospects into the pre-sold stream before human contact, generating higher show-up and closing efficiency.
               </p>
             </div>

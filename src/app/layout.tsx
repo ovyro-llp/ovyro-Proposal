@@ -36,7 +36,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className="dark scroll-smooth">
+    <html lang="en" className="light scroll-smooth">
       <head>
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
@@ -45,7 +45,7 @@ export default function RootLayout({
           rel="stylesheet"
         />
       </head>
-      <body className="min-h-screen bg-[#08070a] text-[#edeae6] antialiased selection:bg-[#e0794f] selection:text-[#08070a]">
+      <body className="min-h-screen bg-[#f8f7f5] text-[#111015] antialiased selection:bg-[#d95f2d] selection:text-white">
         {children}
       </body>
     </html>

@@ -2,6 +2,7 @@
 
 import React, { useEffect } from "react";
 import { X } from "lucide-react";
+import { useSmoothScroll } from "./smooth-scroll-provider";
 import { FunnelArchitecture } from "./funnel-architecture";
 import { Rule7114Simulator } from "./rule-7114-simulator";
 import { AcquisitionRoiCalculator } from "./acquisition-roi-calculator";
@@ -30,6 +31,8 @@ interface SheetDrawerProps {
 }
 
 export function SheetDrawer({ activeSheet, onClose, onOpenSheet }: SheetDrawerProps) {
+  const { lenis } = useSmoothScroll();
+
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape") {
@@ -37,16 +40,19 @@ export function SheetDrawer({ activeSheet, onClose, onOpenSheet }: SheetDrawerPr
       }
     };
     if (activeSheet) {
+      lenis?.stop();
       document.body.style.overflow = "hidden";
       window.addEventListener("keydown", handleKeyDown);
     } else {
+      lenis?.start();
       document.body.style.overflow = "";
     }
     return () => {
+      lenis?.start();
       document.body.style.overflow = "";
       window.removeEventListener("keydown", handleKeyDown);
     };
-  }, [activeSheet, onClose]);
+  }, [activeSheet, onClose, lenis]);
 
   if (!activeSheet) return null;
 
@@ -54,18 +60,18 @@ export function SheetDrawer({ activeSheet, onClose, onOpenSheet }: SheetDrawerPr
     <div className="fixed inset-0 z-50 flex justify-end animate-in fade-in duration-300">
       {/* Backdrop */}
       <div
-        className="fixed inset-0 bg-[#08070a]/80 backdrop-blur-md cursor-pointer transition-opacity"
+        className="fixed inset-0 bg-[#111015]/40 backdrop-blur-md cursor-pointer transition-opacity"
         onClick={onClose}
         aria-hidden="true"
       />
 
       {/* Slide-in Sheet Container */}
-      <div className="relative w-full max-w-5xl h-full bg-[#100e13] border-l border-[#232028] shadow-2xl flex flex-col z-10 overflow-hidden">
+      <div className="relative w-full max-w-5xl h-full bg-[#fcfbf9] border-l border-[#e6e3dd] shadow-2xl flex flex-col z-10 overflow-hidden text-[#111015]">
         {/* Sheet Header */}
-        <div className="flex items-center justify-between px-6 py-4 border-b border-[#232028] bg-[#08070a]/90 backdrop-blur-md sticky top-0 z-20">
+        <div className="flex items-center justify-between px-6 py-4 border-b border-[#e6e3dd] bg-white/95 backdrop-blur-md sticky top-0 z-20">
           <div className="flex items-center gap-3">
-            <span className="w-2 h-2 rounded-full bg-[#e0794f] shadow-[0_0_8px_#e0794f]" />
-            <span className="font-mono-apex text-xs uppercase tracking-[0.25em] text-[#bfb8c1]">
+            <span className="w-2 h-2 rounded-full bg-[#d95f2d] shadow-[0_0_8px_#d95f2d]" />
+            <span className="font-mono-apex text-xs uppercase tracking-[0.25em] text-[#5c5866]">
               OVYRO DEEP DIVE //{" "}
               {activeSheet === "architecture" && "Funnel Architecture"}
               {activeSheet === "simulator" && "7-11-4 Simulator"}
@@ -80,7 +86,7 @@ export function SheetDrawer({ activeSheet, onClose, onOpenSheet }: SheetDrawerPr
 
           <button
             onClick={onClose}
-            className="flex items-center gap-2 font-mono-apex text-xs text-[#bfb8c1] hover:text-[#edeae6] bg-[#18151f] hover:bg-[#232028] px-3 py-1.5 rounded-full border border-[#232028] transition-all cursor-pointer"
+            className="flex items-center gap-2 font-mono-apex text-xs text-[#5c5866] hover:text-[#111015] bg-[#f3f1ec] hover:bg-[#e8e5df] px-3 py-1.5 rounded-full border border-[#e6e3dd] transition-all cursor-pointer"
           >
             <span>ESC</span>
             <X className="w-3.5 h-3.5" />
@@ -92,10 +98,10 @@ export function SheetDrawer({ activeSheet, onClose, onOpenSheet }: SheetDrawerPr
           {activeSheet === "trust-gap" && (
             <div className="space-y-8">
               <TrustGapSection />
-              <div className="p-6 rounded-xl border border-[#232028] bg-[#14111a] flex flex-col sm:flex-row items-center justify-between gap-4">
+              <div className="p-6 rounded-xl border border-[#e6e3dd] bg-white flex flex-col sm:flex-row items-center justify-between gap-4 shadow-sm">
                 <div>
-                  <h4 className="text-base font-semibold text-[#edeae6]">Next: Explore the Solution</h4>
-                  <p className="text-sm text-[#bfb8c1]">See how the Google 7-11-4 rule resolves the Trust Gap.</p>
+                  <h4 className="text-base font-semibold text-[#111015]">Next: Explore the Solution</h4>
+                  <p className="text-sm text-[#5c5866]">See how the Google 7-11-4 rule resolves the Trust Gap.</p>
                 </div>
                 <button
                   onClick={() => onOpenSheet("simulator")}
@@ -110,10 +116,10 @@ export function SheetDrawer({ activeSheet, onClose, onOpenSheet }: SheetDrawerPr
           {activeSheet === "simulator" && (
             <div className="space-y-8">
               <Rule7114Simulator />
-              <div className="p-6 rounded-xl border border-[#232028] bg-[#14111a] flex flex-col sm:flex-row items-center justify-between gap-4">
+              <div className="p-6 rounded-xl border border-[#e6e3dd] bg-white flex flex-col sm:flex-row items-center justify-between gap-4 shadow-sm">
                 <div>
-                  <h4 className="text-base font-semibold text-[#edeae6]">Next: Review Topologies</h4>
-                  <p className="text-sm text-[#bfb8c1]">Examine the 5-layer funnel architecture mapped to your model.</p>
+                  <h4 className="text-base font-semibold text-[#111015]">Next: Review Topologies</h4>
+                  <p className="text-sm text-[#5c5866]">Examine the 5-layer funnel architecture mapped to your model.</p>
                 </div>
                 <button
                   onClick={() => onOpenSheet("architecture")}
@@ -128,10 +134,10 @@ export function SheetDrawer({ activeSheet, onClose, onOpenSheet }: SheetDrawerPr
           {activeSheet === "architecture" && (
             <div className="space-y-8">
               <FunnelArchitecture />
-              <div className="p-6 rounded-xl border border-[#232028] bg-[#14111a] flex flex-col sm:flex-row items-center justify-between gap-4">
+              <div className="p-6 rounded-xl border border-[#e6e3dd] bg-white flex flex-col sm:flex-row items-center justify-between gap-4 shadow-sm">
                 <div>
-                  <h4 className="text-base font-semibold text-[#edeae6]">Next: Calculate Pipeline Return</h4>
-                  <p className="text-sm text-[#bfb8c1]">Model your customer lifetime value and client acquisition return.</p>
+                  <h4 className="text-base font-semibold text-[#111015]">Next: Calculate Pipeline Return</h4>
+                  <p className="text-sm text-[#5c5866]">Model your customer lifetime value and client acquisition return.</p>
                 </div>
                 <button
                   onClick={() => onOpenSheet("calculator")}
@@ -153,10 +159,10 @@ export function SheetDrawer({ activeSheet, onClose, onOpenSheet }: SheetDrawerPr
           {activeSheet === "calculator" && (
             <div className="space-y-8">
               <AcquisitionRoiCalculator />
-              <div className="p-6 rounded-xl border border-[#232028] bg-[#14111a] flex flex-col sm:flex-row items-center justify-between gap-4">
+              <div className="p-6 rounded-xl border border-[#e6e3dd] bg-white flex flex-col sm:flex-row items-center justify-between gap-4 shadow-sm">
                 <div>
-                  <h4 className="text-base font-semibold text-[#edeae6]">Ready to deploy this engine?</h4>
-                  <p className="text-sm text-[#bfb8c1]">Kickoff your tailored architecture sprint directly with Hrushi.</p>
+                  <h4 className="text-base font-semibold text-[#111015]">Ready to deploy this engine?</h4>
+                  <p className="text-sm text-[#5c5866]">Kickoff your tailored architecture sprint directly with Hrushi.</p>
                 </div>
                 <button
                   onClick={() => onOpenSheet("kickoff")}
@@ -184,34 +190,34 @@ export function SheetDrawer({ activeSheet, onClose, onOpenSheet }: SheetDrawerPr
 
           {activeSheet === "kickoff" && (
             <div className="max-w-xl mx-auto py-8 text-center space-y-8">
-              <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#18151f] border border-[#232028]">
-                <span className="w-2 h-2 rounded-full bg-[#e0794f] animate-ping" />
-                <span className="font-mono-apex text-xs uppercase tracking-[0.2em] text-[#edeae6]">
+              <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white border border-[#e6e3dd] shadow-sm">
+                <span className="w-2 h-2 rounded-full bg-[#d95f2d] animate-ping" />
+                <span className="font-mono-apex text-xs uppercase tracking-[0.2em] text-[#111015] font-medium">
                   DIRECT FOUNDER ACCESS
                 </span>
               </div>
 
               <div className="space-y-3">
-                <h3 className="text-3xl md:text-4xl font-semibold tracking-tight text-[#edeae6]">
+                <h3 className="text-3xl md:text-4xl font-semibold tracking-tight text-[#111015]">
                   Initiate Your Architecture Sprint
                 </h3>
-                <p className="text-sm md:text-base text-[#bfb8c1] max-w-md mx-auto leading-relaxed">
+                <p className="text-sm md:text-base text-[#5c5866] max-w-md mx-auto leading-relaxed">
                   Connect directly with founder Hrushi Sharma. We review your current acquisition math, map your custom 7-11-4 topology, and verify fit.
                 </p>
               </div>
 
-              <div className="p-6 rounded-xl border border-[#232028] bg-[#18151f]/80 text-left space-y-4">
-                <div className="flex items-center justify-between text-xs font-mono-apex text-[#bfb8c1] border-b border-[#232028] pb-3">
+              <div className="p-6 rounded-xl border border-[#e6e3dd] bg-white text-left space-y-4 shadow-sm">
+                <div className="flex items-center justify-between text-xs font-mono-apex text-[#5c5866] border-b border-[#e6e3dd] pb-3">
                   <span>DEPLOYMENT LEAD</span>
-                  <span className="text-[#edeae6] font-semibold">Hrushi Sharma</span>
+                  <span className="text-[#111015] font-semibold">Hrushi Sharma</span>
                 </div>
-                <div className="flex items-center justify-between text-xs font-mono-apex text-[#bfb8c1] border-b border-[#232028] pb-3">
+                <div className="flex items-center justify-between text-xs font-mono-apex text-[#5c5866] border-b border-[#e6e3dd] pb-3">
                   <span>COMMUNICATION CHANNEL</span>
-                  <span className="text-[#25D366] font-semibold">WhatsApp Direct (+91 7875920111)</span>
+                  <span className="text-[#15803d] font-semibold">WhatsApp Direct (+91 7875920111)</span>
                 </div>
-                <div className="flex items-center justify-between text-xs font-mono-apex text-[#bfb8c1]">
+                <div className="flex items-center justify-between text-xs font-mono-apex text-[#5c5866]">
                   <span>RESPONSE WINDOW</span>
-                  <span className="text-[#edeae6]">Under 2 hours (Business days)</span>
+                  <span className="text-[#111015]">Under 2 hours (Business days)</span>
                 </div>
               </div>
 
@@ -222,11 +228,11 @@ export function SheetDrawer({ activeSheet, onClose, onOpenSheet }: SheetDrawerPr
                   )}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="apex-button-primary text-sm py-4 px-8 w-full justify-center shadow-[0_0_30px_rgba(224,121,79,0.3)] hover:shadow-[0_0_45px_rgba(224,121,79,0.5)]"
+                  className="apex-button-primary text-sm py-4 px-8 w-full justify-center shadow-lg hover:shadow-xl"
                 >
                   Open WhatsApp Chat (+91 7875920111) ↗
                 </a>
-                <p className="mt-3 text-xs font-mono-apex text-[#bfb8c1]">
+                <p className="mt-3 text-xs font-mono-apex text-[#8c8896]">
                   Zero sales pressure. Direct technical and strategic architecture review.
                 </p>
               </div>

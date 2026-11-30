@@ -33,7 +33,7 @@ function MainContent() {
   );
 
   return (
-    <div className="relative min-h-screen bg-[#08070a] text-[#edeae6] overflow-x-hidden w-full selection:bg-[#e0794f] selection:text-[#08070a]">
+    <div className="relative min-h-screen bg-[#f8f7f5] text-[#111015] overflow-x-hidden w-full selection:bg-[#d95f2d] selection:text-white">
       {/* Fixed Full-Screen WebGL 3D World */}
       <ThreeEngine />
 

@@ -52,8 +52,20 @@ export function SmoothScrollProvider({ children }: { children: React.ReactNode }
       setScrollY(e.scroll);
     });
 
+    // Native scroll fallback listener to ensure continuous sync on trackpad/scrollbar
+    const handleNativeScroll = () => {
+      const scrollHeight = document.documentElement.scrollHeight - window.innerHeight;
+      if (scrollHeight > 0) {
+        const progress = Math.max(0, Math.min(1, window.scrollY / scrollHeight));
+        setScrollProgress(progress);
+        setScrollY(window.scrollY);
+      }
+    };
+    window.addEventListener("scroll", handleNativeScroll, { passive: true });
+
     return () => {
       cancelAnimationFrame(rafId);
+      window.removeEventListener("scroll", handleNativeScroll);
       lenis.destroy();
     };
   }, []);

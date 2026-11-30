@@ -8,11 +8,11 @@ export function FortressPillars() {
   const getIcon = (name: string) => {
     switch (name) {
       case "Shield":
-        return <Shield className="w-5 h-5 text-amber-400" />;
+        return <Shield className="w-5 h-5 text-amber-700" />;
       case "AlertTriangle":
         return <AlertTriangle className="w-5 h-5 text-rose-400" />;
       case "TrendingUp":
-        return <TrendingUp className="w-5 h-5 text-emerald-400" />;
+        return <TrendingUp className="w-5 h-5 text-emerald-700" />;
       case "Repeat":
         return <Repeat className="w-5 h-5 text-sky-400" />;
       case "BookOpen":
@@ -20,7 +20,7 @@ export function FortressPillars() {
       case "Users":
         return <Users className="w-5 h-5 text-indigo-400" />;
       default:
-        return <Shield className="w-5 h-5 text-cyan-400" />;
+        return <Shield className="w-5 h-5 text-[#d95f2d]" />;
     }
   };
 
@@ -28,8 +28,8 @@ export function FortressPillars() {
     switch (pillarId) {
       case "margins":
         return (
-          <div className="mt-4 p-2.5 rounded-lg bg-[#0a0d14] border border-emerald-500/30 shadow-inner">
-            <div className="text-[10px] font-mono font-bold uppercase tracking-wider text-emerald-400 mb-1">
+          <div className="mt-4 p-2.5 rounded-lg bg-[#f8f7f5] border border-emerald-500/30 shadow-inner">
+            <div className="text-[10px] font-mono font-bold uppercase tracking-wider text-emerald-700 mb-1">
               Pricing Gap · Price vs. 8x Perceived Value
             </div>
             <img
@@ -41,7 +41,7 @@ export function FortressPillars() {
         );
       case "education":
         return (
-          <div className="mt-4 p-2.5 rounded-lg bg-[#0a0d14] border border-purple-500/30 shadow-inner">
+          <div className="mt-4 p-2.5 rounded-lg bg-[#f8f7f5] border border-purple-500/30 shadow-inner">
             <div className="text-[10px] font-mono font-bold uppercase tracking-wider text-purple-400 mb-1">
               Content Pipeline Kanban
             </div>
@@ -54,7 +54,7 @@ export function FortressPillars() {
         );
       case "salesperson":
         return (
-          <div className="mt-4 p-2.5 rounded-lg bg-[#0a0d14] border border-indigo-500/30 shadow-inner">
+          <div className="mt-4 p-2.5 rounded-lg bg-[#f8f7f5] border border-indigo-500/30 shadow-inner">
             <div className="text-[10px] font-mono font-bold uppercase tracking-wider text-indigo-400 mb-1">
               Productization vs. Bespoke Hours
             </div>
@@ -71,16 +71,16 @@ export function FortressPillars() {
   };
 
   return (
-    <section id="pillars" className="py-24 sm:py-32 relative border-b border-white/10">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-12">
+    <section id="pillars" className="py-8 relative">
+      <div className="max-w-7xl mx-auto">
         <div className="max-w-3xl mb-16">
-          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded bg-indigo-500/10 border border-indigo-500/30 text-indigo-300 text-xs font-mono font-bold uppercase tracking-wider mb-3">
+          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded bg-[#d95f2d]/10 border border-[#d95f2d]/30 text-[#d95f2d] text-xs font-mono font-bold uppercase tracking-wider mb-3">
             <span>The Fortress Effect</span>
           </div>
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white tracking-tight">
+          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-[#111015] tracking-tight">
             The 6 Fortress Pillars
           </h2>
-          <p className="mt-4 text-base sm:text-lg text-slate-300 leading-relaxed">
+          <p className="mt-4 text-base sm:text-lg text-[#5c5866] leading-relaxed">
             Six structural competitive advantages an owned YouTube acquisition system creates for your business.
           </p>
         </div>
@@ -90,19 +90,19 @@ export function FortressPillars() {
           {FORTRESS_PILLARS.map((pillar) => (
             <div
               key={pillar.id}
-              className={`p-6 sm:p-8 rounded-2xl border ${pillar.tint} bg-white/[0.03] backdrop-blur-md transition-all hover:bg-white/[0.06] hover:border-cyan-500/40 flex flex-col justify-between`}
+              className={`p-6 sm:p-8 rounded-2xl border ${pillar.tint} bg-white backdrop-blur-md transition-all hover:bg-[#f3f1ec] hover:border-cyan-500/40 flex flex-col justify-between`}
             >
               <div>
-                <div className="w-10 h-10 rounded-xl bg-white/10 border border-white/15 shadow-sm flex items-center justify-center mb-4">
+                <div className="w-10 h-10 rounded-xl bg-white/10 border border-[#e6e3dd] shadow-sm flex items-center justify-center mb-4">
                   {getIcon(pillar.iconName)}
                 </div>
-                <div className="text-[11px] font-mono font-bold uppercase tracking-wider text-slate-400 mb-1">
+                <div className="text-[11px] font-mono font-bold uppercase tracking-wider text-[#8c8896] mb-1">
                   {pillar.subtitle}
                 </div>
-                <h3 className="text-base sm:text-lg font-bold text-white mb-2 leading-snug">
+                <h3 className="text-base sm:text-lg font-bold text-[#111015] mb-2 leading-snug">
                   {pillar.title}
                 </h3>
-                <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
+                <p className="text-xs sm:text-sm text-[#5c5866] leading-relaxed">
                   {pillar.description}
                 </p>
               </div>

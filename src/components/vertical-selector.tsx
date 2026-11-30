@@ -43,17 +43,17 @@ export function VerticalSelector({ activeVertical, onChange }: VerticalSelectorP
   return (
     <div className="w-full mb-8">
       {/* Tab Navigation */}
-      <div className="grid grid-cols-2 lg:grid-cols-4 gap-2.5 p-2 bg-white/[0.03] border border-white/10 rounded-2xl w-full mb-6 backdrop-blur-md">
+      <div className="grid grid-cols-2 lg:grid-cols-4 gap-2.5 p-2 bg-[#f3f1ec] border border-[#e6e3dd] rounded-2xl w-full mb-6">
         {verticals.map((v) => {
           const isActive = activeVertical === v.id;
           return (
             <button
               key={v.id}
               onClick={() => onChange(v.id)}
-              className={`flex items-center justify-center gap-2 py-3 px-3 rounded-xl text-xs sm:text-sm font-semibold transition-all ${
+              className={`flex items-center justify-center gap-2 py-3 px-3 rounded-xl text-xs sm:text-sm font-semibold transition-all cursor-pointer ${
                 isActive
-                  ? "bg-white/[0.12] text-white shadow-[0_0_15px_rgba(99,102,241,0.3)] border border-indigo-400/40 ring-1 ring-indigo-400/30"
-                  : "text-slate-400 hover:text-white hover:bg-white/[0.05]"
+                  ? "bg-white text-[#111015] shadow-sm border border-[#d95f2d] ring-1 ring-[#d95f2d]/20"
+                  : "text-[#5c5866] hover:text-[#111015] hover:bg-white/60"
               }`}
             >
               {v.icon}
@@ -64,21 +64,21 @@ export function VerticalSelector({ activeVertical, onChange }: VerticalSelectorP
       </div>
 
       {/* Active Vertical Banner Info */}
-      <div className="w-full bg-[#0e111a]/85 border border-white/10 p-5 sm:p-6 rounded-2xl shadow-[0_10px_30px_rgba(0,0,0,0.5)] backdrop-blur-xl flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+      <div className="w-full bg-white border border-[#e6e3dd] p-5 sm:p-6 rounded-2xl shadow-sm flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
         <div>
           <div className="flex flex-wrap items-center gap-2">
-            <span className="text-xs font-mono font-bold px-2.5 py-0.5 rounded bg-indigo-500/20 border border-indigo-500/30 text-indigo-300 uppercase">
+            <span className="text-xs font-mono-apex font-bold px-2.5 py-0.5 rounded bg-[#d95f2d]/10 border border-[#d95f2d]/30 text-[#d95f2d] uppercase">
               {current.tagline}
             </span>
-            <span className="text-xs font-mono font-bold px-2.5 py-0.5 rounded bg-emerald-500/20 border border-emerald-500/30 text-emerald-300">
+            <span className="text-xs font-mono-apex font-bold px-2.5 py-0.5 rounded bg-emerald-500/10 border border-emerald-500/30 text-emerald-700">
               {current.highlightStat}
             </span>
           </div>
-          <p className="text-xs sm:text-sm text-slate-300 mt-2.5 leading-relaxed max-w-4xl">
+          <p className="text-xs sm:text-sm text-[#5c5866] mt-2.5 leading-relaxed max-w-4xl">
             {current.description}
           </p>
-          <div className="text-xs text-slate-400 font-mono mt-1.5">
-            <strong className="text-white">Ideal For:</strong> {current.idealFor}
+          <div className="text-xs text-[#8c8896] font-mono-apex mt-1.5">
+            <strong className="text-[#111015]">Ideal For:</strong> {current.idealFor}
           </div>
         </div>
       </div>

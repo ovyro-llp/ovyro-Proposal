@@ -22,14 +22,15 @@ export function ThreeEngine() {
       renderer = new THREE.WebGLRenderer({
         powerPreference: "high-performance",
         antialias: true,
-        alpha: true,
+        alpha: false,
       });
     } catch {
       return;
     }
 
     const scene = new THREE.Scene();
-    scene.fog = new THREE.FogExp2(0x08070a, 0.022);
+    scene.background = new THREE.Color(0xf6f5f2);
+    scene.fog = new THREE.FogExp2(0xf6f5f2, 0.024);
 
     const camera = new THREE.PerspectiveCamera(
       45,
@@ -42,65 +43,64 @@ export function ThreeEngine() {
     renderer.setSize(window.innerWidth, window.innerHeight);
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 1.2;
+    renderer.toneMappingExposure = 1.05;
 
     container.innerHTML = "";
     container.appendChild(renderer.domElement);
 
     // ----------------------------------------------------
-    // Lighting (Apex Celestial Atmosphere)
+    // Lighting (Luminous Gallery Aesthetic)
     // ----------------------------------------------------
-    const ambientLight = new THREE.AmbientLight(0xffffff, 0.85);
+    const ambientLight = new THREE.AmbientLight(0xffffff, 1.4);
     scene.add(ambientLight);
 
-    // Warm ember key light from upper right
-    const emberKeyLight = new THREE.DirectionalLight(0xe0794f, 2.8);
-    emberKeyLight.position.set(8, 14, 10);
-    scene.add(emberKeyLight);
+    // Warm sun key light from upper right
+    const keyLight = new THREE.DirectionalLight(0xfff5ea, 2.2);
+    keyLight.position.set(10, 16, 12);
+    scene.add(keyLight);
 
-    // Celestial cyan/teal fill light from upper left (like Apex nebula)
-    const cyanFillLight = new THREE.DirectionalLight(0x4fd1c5, 1.6);
-    cyanFillLight.position.set(-10, 12, 6);
-    scene.add(cyanFillLight);
+    // Terracotta ember rim light
+    const emberRimLight = new THREE.DirectionalLight(0xd95f2d, 1.8);
+    emberRimLight.position.set(-10, 12, 6);
+    scene.add(emberRimLight);
 
-    // Deep purple rim light from behind
-    const purpleRimLight = new THREE.DirectionalLight(0x818cf8, 1.8);
-    purpleRimLight.position.set(0, -6, -8);
-    scene.add(purpleRimLight);
+    // Soft architectural fill light from below
+    const fillLight = new THREE.DirectionalLight(0x94a3b8, 1.0);
+    fillLight.position.set(0, -8, -6);
+    scene.add(fillLight);
 
-    // Floating Ember Sun Orb (Apex signature icon)
+    // Radiant Sun Orb (Apex signature icon in daylight)
     const orbGroup = new THREE.Group();
     const orbGeo = new THREE.SphereGeometry(0.85, 32, 32);
-    const orbMat = new THREE.MeshBasicMaterial({ color: 0xff7d47 });
+    const orbMat = new THREE.MeshBasicMaterial({ color: 0xff6f3c });
     const orbMesh = new THREE.Mesh(orbGeo, orbMat);
     orbGroup.add(orbMesh);
 
-    const orbLight = new THREE.PointLight(0xff7d47, 4.5, 60, 1.2);
+    const orbLight = new THREE.PointLight(0xff6f3c, 4.0, 55, 1.2);
     orbGroup.add(orbLight);
     orbGroup.position.set(3.2, 18, -15);
     scene.add(orbGroup);
 
     // ----------------------------------------------------
-    // Base Crystal Polyhedron (Faceted luxury crystal)
+    // Base Crystal Polyhedron (Carrara White Marble Facets)
     // ----------------------------------------------------
     const polyGroup = new THREE.Group();
     const polyGeo = new THREE.IcosahedronGeometry(3.0, 1);
     const polyMat = new THREE.MeshStandardMaterial({
-      color: 0x4a4154,
-      emissive: 0x16111f,
-      roughness: 0.28,
-      metalness: 0.35,
+      color: 0xffffff,
+      roughness: 0.16,
+      metalness: 0.08,
       flatShading: true,
     });
     const polyMesh = new THREE.Mesh(polyGeo, polyMat);
     polyGroup.add(polyMesh);
 
-    // Delicate wireframe cage
+    // Delicate warm copper/terracotta wireframe cage
     const wireGeo = new THREE.WireframeGeometry(polyGeo);
     const wireMat = new THREE.LineBasicMaterial({
-      color: 0xe0794f,
+      color: 0xd95f2d,
       transparent: true,
-      opacity: 0.25,
+      opacity: 0.35,
     });
     const wireMesh = new THREE.LineSegments(wireGeo, wireMat);
     polyGroup.add(wireMesh);
@@ -109,16 +109,15 @@ export function ThreeEngine() {
     scene.add(polyGroup);
 
     // ----------------------------------------------------
-    // Monolithic Helical Staircase (Ascent to Summit)
+    // Monolithic Helical Staircase (Sculpted Limestone Slabs)
     // ----------------------------------------------------
     const stairsGroup = new THREE.Group();
     const stepCount = 30;
     const stepGeo = new THREE.BoxGeometry(2.8, 0.24, 1.2);
     const stepMat = new THREE.MeshStandardMaterial({
-      color: 0x352f3d,
-      emissive: 0x0f0c14,
-      roughness: 0.35,
-      metalness: 0.3,
+      color: 0xeeece8,
+      roughness: 0.22,
+      metalness: 0.12,
       flatShading: true,
     });
 
@@ -138,14 +137,14 @@ export function ThreeEngine() {
     scene.add(stairsGroup);
 
     // ----------------------------------------------------
-    // Floating Cosmic Debris / Shards
+    // Floating Architectural Shards
     // ----------------------------------------------------
     const shardGroup = new THREE.Group();
     const shardGeo = new THREE.TetrahedronGeometry(0.28, 0);
     const shardMat = new THREE.MeshStandardMaterial({
-      color: 0x63576e,
-      roughness: 0.25,
-      metalness: 0.4,
+      color: 0xdedad4,
+      roughness: 0.2,
+      metalness: 0.2,
       flatShading: true,
     });
 
@@ -174,9 +173,9 @@ export function ThreeEngine() {
     scene.add(shardGroup);
 
     // ----------------------------------------------------
-    // Star Dust Particles
+    // Floating Dust Particles
     // ----------------------------------------------------
-    const starCount = 180;
+    const starCount = 160;
     const starGeo = new THREE.BufferGeometry();
     const starPositions = new Float32Array(starCount * 3);
     for (let i = 0; i < starCount * 3; i += 3) {
@@ -186,10 +185,10 @@ export function ThreeEngine() {
     }
     starGeo.setAttribute("position", new THREE.BufferAttribute(starPositions, 3));
     const starMat = new THREE.PointsMaterial({
-      color: 0xedeae6,
+      color: 0x9c968f,
       size: 0.08,
       transparent: true,
-      opacity: 0.6,
+      opacity: 0.45,
     });
     const starField = new THREE.Points(starGeo, starMat);
     scene.add(starField);
@@ -238,9 +237,9 @@ export function ThreeEngine() {
       polyGroup.rotation.y = elapsedTime * 0.12;
       polyGroup.rotation.x = Math.sin(elapsedTime * 0.08) * 0.14;
 
-      // Ember orb pulse
-      orbMesh.position.y = 15.5 + Math.sin(elapsedTime * 0.5) * 0.3;
-      orbLight.intensity = 4.5 + Math.sin(elapsedTime * 1.0) * 0.5;
+      // Orb pulse
+      orbMesh.position.y = 18 + Math.sin(elapsedTime * 0.5) * 0.3;
+      orbLight.intensity = 4.0 + Math.sin(elapsedTime * 1.0) * 0.5;
 
       // Shards animation
       shards.forEach((s) => {
@@ -249,7 +248,7 @@ export function ThreeEngine() {
         s.mesh.position.y = s.yBase + Math.sin(elapsedTime * s.floatSpeed) * 0.35;
       });
 
-      // Camera ascent curve
+      // Camera ascent trajectory
       const p = currentScroll;
       const targetY = THREE.MathUtils.lerp(0, 38, p);
       const targetZ = THREE.MathUtils.lerp(11, 7.5, p);
@@ -293,10 +292,9 @@ export function ThreeEngine() {
 
   return (
     <div className="fixed inset-0 pointer-events-none z-0 overflow-hidden">
-      {/* Subtle celestial atmosphere nebulae */}
-      <div className="absolute top-[-10%] left-[-10%] w-[50vw] h-[50vw] rounded-full bg-[#142d2d]/25 blur-[120px] pointer-events-none" />
-      <div className="absolute top-[5%] right-[-5%] w-[45vw] h-[45vw] rounded-full bg-[#2d142d]/20 blur-[130px] pointer-events-none" />
-      <div className="absolute top-[20%] left-[30%] w-[40vw] h-[40vw] rounded-full bg-[#e0794f]/[0.06] blur-[140px] pointer-events-none" />
+      {/* Subtle atmospheric light gradients */}
+      <div className="absolute top-[-10%] left-[-10%] w-[55vw] h-[55vw] rounded-full bg-[#e0794f]/[0.05] blur-[140px] pointer-events-none" />
+      <div className="absolute top-[10%] right-[-10%] w-[50vw] h-[50vw] rounded-full bg-[#38bdf8]/[0.04] blur-[150px] pointer-events-none" />
 
       {/* WebGL Canvas */}
       <div ref={containerRef} className="absolute inset-0 w-full h-full" aria-hidden="true" />

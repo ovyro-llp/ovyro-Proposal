@@ -122,19 +122,19 @@ export function FunnelArchitecture() {
   };
 
   return (
-    <section id="interactive-funnel" className="py-24 sm:py-32 relative border-b border-white/10 text-white">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-12">
+    <section id="interactive-funnel" className="py-8 relative text-[#111015]">
+      <div className="max-w-7xl mx-auto">
         {/* Section Header */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
           <div>
-            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-xs font-mono font-bold uppercase tracking-wider mb-2">
+            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded bg-emerald-500/10 border border-emerald-500/30 text-emerald-700 text-xs font-mono-apex font-bold uppercase tracking-wider mb-2">
               <Zap className="w-3.5 h-3.5" />
               <span>Interactive Architecture · Master OVYRO System Blueprint</span>
             </div>
-            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white tracking-tight">
+            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-semibold text-[#111015] tracking-tight">
               Interactive Funnel Architecture
             </h2>
-            <p className="mt-3 text-sm sm:text-base text-slate-300 max-w-3xl leading-relaxed">
+            <p className="mt-3 text-sm sm:text-base text-[#5c5866] max-w-3xl leading-relaxed">
               The exact system architecture engineered by OVYRO. Click or hover any node to trace upstream traffic sources and downstream conversion pathways across all 5 operational layers.
             </p>
           </div>
@@ -143,7 +143,7 @@ export function FunnelArchitecture() {
           <div className="flex items-center gap-2.5 shrink-0">
             <button
               onClick={exportPNG}
-              className="inline-flex items-center gap-1.5 bg-white/[0.08] hover:bg-white/[0.14] text-white border border-white/15 text-xs sm:text-sm font-semibold px-4 py-2.5 rounded-lg shadow-sm transition backdrop-blur-md"
+              className="inline-flex items-center gap-1.5 bg-white hover:bg-[#f8f7f5] text-[#111015] border border-[#e6e3dd] text-xs sm:text-sm font-semibold px-4 py-2.5 rounded-lg shadow-sm transition cursor-pointer"
             >
               <Download className="w-3.5 h-3.5" />
               <span>Download High-Res 2x PNG</span>
@@ -159,17 +159,17 @@ export function FunnelArchitecture() {
         }} />
 
         {/* Mobile Horizontal Pan Hint */}
-        <div className="lg:hidden text-center text-xs text-slate-400 py-2.5 px-3 rounded-lg bg-white/[0.04] border border-white/10 mb-3 flex items-center justify-center gap-1.5 font-mono">
+        <div className="lg:hidden text-center text-xs text-[#5c5866] py-2.5 px-3 rounded-lg bg-[#f3f1ec] border border-[#e6e3dd] mb-3 flex items-center justify-center gap-1.5 font-mono-apex">
           <span>← Swipe horizontally to pan across full 1,520px architecture →</span>
         </div>
 
         {/* Master Interactive SVG Graph Container */}
-        <div className="bg-[#0a0d14]/90 rounded-2xl border border-white/10 shadow-[0_20px_50px_rgba(0,0,0,0.6)] backdrop-blur-xl p-4 sm:p-6 overflow-hidden">
+        <div className="bg-white rounded-2xl border border-[#e6e3dd] shadow-sm p-4 sm:p-6 overflow-hidden">
           {/* Top Inspector Strip */}
-          <div className="flex flex-wrap items-center justify-between gap-3 pb-4 mb-4 border-b border-slate-700/60 text-xs">
-            <div className="flex items-center gap-2 text-slate-300">
-              <span className="w-2 h-2 rounded-full bg-emerald-400 animate-ping" />
-              <span className="font-mono text-slate-200 font-semibold">
+          <div className="flex flex-wrap items-center justify-between gap-3 pb-4 mb-4 border-b border-[#e6e3dd] text-xs">
+            <div className="flex items-center gap-2 text-[#5c5866]">
+              <span className="w-2 h-2 rounded-full bg-emerald-500 animate-ping" />
+              <span className="font-mono-apex text-[#111015] font-semibold">
                 {activeNode
                   ? `${activeNode.title} | ${inCount} Inbound · ${outCount} Outbound Pathways`
                   : `Showing all ${current.nodes.length} nodes · ${current.edges.length} active pathways`}
@@ -180,8 +180,8 @@ export function FunnelArchitecture() {
             <div className="flex items-center gap-1.5 overflow-x-auto text-[11px]">
               <button
                 onClick={() => setActiveLayerFilter("all")}
-                className={`px-2.5 py-1 rounded font-medium transition ${
-                  activeLayerFilter === "all" ? "bg-primary text-white" : "bg-slate-800 text-slate-300 hover:bg-slate-700"
+                className={`px-2.5 py-1 rounded font-medium transition cursor-pointer ${
+                  activeLayerFilter === "all" ? "bg-[#111015] text-white" : "bg-[#f3f1ec] text-[#5c5866] hover:text-[#111015]"
                 }`}
               >
                 All Layers
@@ -190,10 +190,10 @@ export function FunnelArchitecture() {
                 <button
                   key={lane.id}
                   onClick={() => setActiveLayerFilter(lane.id)}
-                  className={`px-2.5 py-1 rounded font-medium transition whitespace-nowrap ${
+                  className={`px-2.5 py-1 rounded font-medium transition whitespace-nowrap cursor-pointer ${
                     activeLayerFilter === lane.id
-                      ? "bg-slate-700 text-white font-bold"
-                      : "bg-slate-800/70 text-slate-400 hover:text-white"
+                      ? "bg-[#d95f2d] text-white font-bold"
+                      : "bg-[#f3f1ec] text-[#5c5866] hover:text-[#111015]"
                   }`}
                 >
                   {lane.id.toUpperCase()}
@@ -387,35 +387,35 @@ export function FunnelArchitecture() {
           </div>
 
           {/* Node Inspector Card / Drawer */}
-          <div className="mt-4 pt-4 border-t border-slate-700/60">
+          <div className="mt-4 pt-4 border-t border-[#e6e3dd]">
             {activeNode ? (
-              <div className="p-4 rounded-xl bg-slate-900/90 border border-slate-700 text-slate-200">
+              <div className="p-4 rounded-xl bg-[#f8f7f5] border border-[#e6e3dd] text-[#111015]">
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-2">
                   <div className="flex items-center gap-2.5">
                     <span
                       className="px-2 py-0.5 rounded text-[10px] font-extrabold uppercase tracking-wider text-white"
-                      style={{ backgroundColor: activeNode.badgeColor || "#5645d4" }}
+                      style={{ backgroundColor: activeNode.badgeColor || "#d95f2d" }}
                     >
                       {activeNode.badge || activeNode.layer.toUpperCase()}
                     </span>
-                    <h4 className="text-base font-bold text-white">
+                    <h4 className="text-base font-bold text-[#111015]">
                       {activeNode.title}
                     </h4>
                   </div>
                   {activeNode.stats && (
-                    <span className="px-2.5 py-1 rounded bg-emerald-950/80 border border-emerald-500/40 text-emerald-300 font-mono text-xs font-semibold">
+                    <span className="px-2.5 py-1 rounded bg-emerald-500/10 border border-emerald-500/30 text-emerald-700 font-mono-apex text-xs font-semibold">
                       {activeNode.stats}
                     </span>
                   )}
                 </div>
-                <p className="text-xs sm:text-sm text-slate-300 leading-relaxed mb-3">
+                <p className="text-xs sm:text-sm text-[#5c5866] leading-relaxed mb-3">
                   {activeNode.description}
                 </p>
 
                 {/* Inbound & Outbound Connections summary */}
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs pt-3 border-t border-slate-800">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs pt-3 border-t border-[#e6e3dd]">
                   <div>
-                    <span className="text-[11px] font-bold uppercase tracking-wider text-slate-400 block mb-1">
+                    <span className="text-[11px] font-bold uppercase tracking-wider text-[#8c8896] block mb-1">
                       Inbound Sources ({inCount})
                     </span>
                     <div className="flex flex-wrap gap-1.5">
@@ -426,20 +426,20 @@ export function FunnelArchitecture() {
                           return (
                             <span
                               key={idx}
-                              className="px-2 py-0.5 rounded bg-slate-800 text-slate-300 font-mono text-[11px]"
+                              className="px-2 py-0.5 rounded bg-white border border-[#e6e3dd] text-[#5c5866] font-mono-apex text-[11px]"
                             >
                               ← {src?.title || e.from}
                             </span>
                           );
                         })}
                       {inCount === 0 && (
-                        <span className="text-slate-500 italic text-[11px]">Top of Funnel Entry Point</span>
+                        <span className="text-[#8c8896] italic text-[11px]">Top of Funnel Entry Point</span>
                       )}
                     </div>
                   </div>
 
                   <div>
-                    <span className="text-[11px] font-bold uppercase tracking-wider text-slate-400 block mb-1">
+                    <span className="text-[11px] font-bold uppercase tracking-wider text-[#8c8896] block mb-1">
                       Downstream Conversions ({outCount})
                     </span>
                     <div className="flex flex-wrap gap-1.5">
@@ -450,22 +450,22 @@ export function FunnelArchitecture() {
                           return (
                             <span
                               key={idx}
-                              className="px-2 py-0.5 rounded bg-slate-800 text-slate-300 font-mono text-[11px]"
+                              className="px-2 py-0.5 rounded bg-white border border-[#e6e3dd] text-[#5c5866] font-mono-apex text-[11px]"
                             >
                               → {dest?.title || e.to}
                             </span>
                           );
                         })}
                       {outCount === 0 && (
-                        <span className="text-slate-500 italic text-[11px]">Final Delivery & Fulfillment</span>
+                        <span className="text-[#8c8896] italic text-[11px]">Final Delivery &amp; Fulfillment</span>
                       )}
                     </div>
                   </div>
                 </div>
               </div>
             ) : (
-              <div className="flex items-center gap-2 text-xs text-slate-400 p-2">
-                <Info className="w-4 h-4 text-primary shrink-0" />
+              <div className="flex items-center gap-2 text-xs text-[#5c5866] p-2">
+                <Info className="w-4 h-4 text-[#d95f2d] shrink-0" />
                 <span>
                   Tip: Hover or click on any node to isolate its complete active conversion path, see inbound traffic drivers, and inspect downstream conversion mechanics.
                 </span>
