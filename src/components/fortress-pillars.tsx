@@ -8,19 +8,19 @@ export function FortressPillars() {
   const getIcon = (name: string) => {
     switch (name) {
       case "Shield":
-        return <Shield className="w-5 h-5 text-amber-800" />;
+        return <Shield className="w-5 h-5 text-amber-400" />;
       case "AlertTriangle":
-        return <AlertTriangle className="w-5 h-5 text-rose-800" />;
+        return <AlertTriangle className="w-5 h-5 text-rose-400" />;
       case "TrendingUp":
-        return <TrendingUp className="w-5 h-5 text-emerald-800" />;
+        return <TrendingUp className="w-5 h-5 text-emerald-400" />;
       case "Repeat":
-        return <Repeat className="w-5 h-5 text-sky-800" />;
+        return <Repeat className="w-5 h-5 text-sky-400" />;
       case "BookOpen":
-        return <BookOpen className="w-5 h-5 text-purple-800" />;
+        return <BookOpen className="w-5 h-5 text-purple-400" />;
       case "Users":
-        return <Users className="w-5 h-5 text-amber-900" />;
+        return <Users className="w-5 h-5 text-indigo-400" />;
       default:
-        return <Shield className="w-5 h-5 text-primary" />;
+        return <Shield className="w-5 h-5 text-cyan-400" />;
     }
   };
 
@@ -28,8 +28,8 @@ export function FortressPillars() {
     switch (pillarId) {
       case "margins":
         return (
-          <div className="mt-4 p-2.5 rounded-lg bg-white border border-emerald-200/80 shadow-subtle">
-            <div className="text-[10px] font-bold uppercase tracking-wider text-emerald-800 mb-1">
+          <div className="mt-4 p-2.5 rounded-lg bg-[#0a0d14] border border-emerald-500/30 shadow-inner">
+            <div className="text-[10px] font-mono font-bold uppercase tracking-wider text-emerald-400 mb-1">
               Pricing Gap · Price vs. 8x Perceived Value
             </div>
             <img
@@ -41,8 +41,8 @@ export function FortressPillars() {
         );
       case "education":
         return (
-          <div className="mt-4 p-2.5 rounded-lg bg-white border border-purple-200/80 shadow-subtle">
-            <div className="text-[10px] font-bold uppercase tracking-wider text-purple-800 mb-1">
+          <div className="mt-4 p-2.5 rounded-lg bg-[#0a0d14] border border-purple-500/30 shadow-inner">
+            <div className="text-[10px] font-mono font-bold uppercase tracking-wider text-purple-400 mb-1">
               Content Pipeline Kanban
             </div>
             <img
@@ -54,8 +54,8 @@ export function FortressPillars() {
         );
       case "salesperson":
         return (
-          <div className="mt-4 p-2.5 rounded-lg bg-white border border-amber-300 shadow-subtle">
-            <div className="text-[10px] font-bold uppercase tracking-wider text-amber-900 mb-1">
+          <div className="mt-4 p-2.5 rounded-lg bg-[#0a0d14] border border-indigo-500/30 shadow-inner">
+            <div className="text-[10px] font-mono font-bold uppercase tracking-wider text-indigo-400 mb-1">
               Productization vs. Bespoke Hours
             </div>
             <img
@@ -71,16 +71,16 @@ export function FortressPillars() {
   };
 
   return (
-    <section className="py-24 sm:py-32 bg-surface border-b border-hairline">
+    <section id="pillars" className="py-24 sm:py-32 relative border-b border-white/10">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-12">
         <div className="max-w-3xl mb-16">
-          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded bg-tint-lavender text-brand-purple text-xs font-bold uppercase tracking-wider mb-3">
+          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded bg-indigo-500/10 border border-indigo-500/30 text-indigo-300 text-xs font-mono font-bold uppercase tracking-wider mb-3">
             <span>The Fortress Effect</span>
           </div>
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-ink tracking-tight">
+          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white tracking-tight">
             The 6 Fortress Pillars
           </h2>
-          <p className="mt-4 text-base sm:text-lg text-slate leading-relaxed">
+          <p className="mt-4 text-base sm:text-lg text-slate-300 leading-relaxed">
             Six structural competitive advantages an owned YouTube acquisition system creates for your business.
           </p>
         </div>
@@ -90,19 +90,19 @@ export function FortressPillars() {
           {FORTRESS_PILLARS.map((pillar) => (
             <div
               key={pillar.id}
-              className={`p-6 sm:p-8 rounded-2xl border ${pillar.tint} transition-all hover:shadow-subtle flex flex-col justify-between`}
+              className={`p-6 sm:p-8 rounded-2xl border ${pillar.tint} bg-white/[0.03] backdrop-blur-md transition-all hover:bg-white/[0.06] hover:border-cyan-500/40 flex flex-col justify-between`}
             >
               <div>
-                <div className="w-10 h-10 rounded-xl bg-white/80 shadow-sm flex items-center justify-center mb-4">
+                <div className="w-10 h-10 rounded-xl bg-white/10 border border-white/15 shadow-sm flex items-center justify-center mb-4">
                   {getIcon(pillar.iconName)}
                 </div>
-                <div className="text-[11px] font-bold uppercase tracking-wider text-charcoal/70 mb-1">
+                <div className="text-[11px] font-mono font-bold uppercase tracking-wider text-slate-400 mb-1">
                   {pillar.subtitle}
                 </div>
-                <h3 className="text-base sm:text-lg font-bold text-ink mb-2 leading-snug">
+                <h3 className="text-base sm:text-lg font-bold text-white mb-2 leading-snug">
                   {pillar.title}
                 </h3>
-                <p className="text-xs sm:text-sm text-charcoal/80 leading-relaxed">
+                <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
                   {pillar.description}
                 </p>
               </div>
