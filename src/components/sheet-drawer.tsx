@@ -18,6 +18,7 @@ export type SheetType =
   | "simulator"
   | "trust-gap"
   | "moat"
+  | "pillars"
   | "calculator"
   | "evidence"
   | "delivery"
@@ -77,6 +78,7 @@ export function SheetDrawer({ activeSheet, onClose, onOpenSheet }: SheetDrawerPr
               {activeSheet === "simulator" && "7-11-4 Simulator"}
               {activeSheet === "trust-gap" && "The Trust Gap"}
               {activeSheet === "moat" && "YouTube Organic Moat"}
+              {activeSheet === "pillars" && "The 6 Fortress Pillars"}
               {activeSheet === "calculator" && "ROI & Economics Model"}
               {activeSheet === "evidence" && "Client Proof & Win Vault"}
               {activeSheet === "delivery" && "Roadmap & Delivery"}
@@ -152,6 +154,12 @@ export function SheetDrawer({ activeSheet, onClose, onOpenSheet }: SheetDrawerPr
           {activeSheet === "moat" && (
             <div className="space-y-8">
               <YoutubeMoat />
+              <FortressPillars />
+            </div>
+          )}
+
+          {activeSheet === "pillars" && (
+            <div className="space-y-8">
               <FortressPillars />
             </div>
           )}

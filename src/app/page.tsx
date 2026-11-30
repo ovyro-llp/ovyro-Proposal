@@ -7,7 +7,7 @@ import {
   useSmoothScroll,
 } from "@/components/smooth-scroll-provider";
 import { StatementsOverlay } from "@/components/statements-overlay";
-import { HudOverlay, RAD_STAGES } from "@/components/hud-overlay";
+import { HudOverlay, OVYRO_STAGES } from "@/components/hud-overlay";
 import { SheetDrawer, SheetType } from "@/components/sheet-drawer";
 
 const ThreeEngine = dynamic(
@@ -15,7 +15,7 @@ const ThreeEngine = dynamic(
   { ssr: false }
 );
 
-const SNAP_POINTS = RAD_STAGES.map((s) => s.target);
+const SNAP_POINTS = OVYRO_STAGES.map((s) => s.target);
 
 function MainContent() {
   const { scrollProgress, lenis } = useSmoothScroll();
@@ -68,7 +68,7 @@ function MainContent() {
       }
 
       // Snap if we are between stages
-      if (minDist > 0.012 && minDist < 0.19) {
+      if (minDist > 0.008 && minDist < 0.055) {
         handleScrollToProgress(nearest);
       }
     }, 130);
