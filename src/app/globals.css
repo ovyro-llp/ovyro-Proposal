@@ -3,123 +3,151 @@
 @tailwind utilities;
 
 :root {
-  --primary: #6366f1;
-  --primary-pressed: #4f46e5;
-  --brand-navy: #060608;
-  --brand-navy-deep: #030305;
-  --canvas: #060608;
-  --surface: #0e111a;
-  --surface-soft: #141824;
-  --hairline: rgba(255, 255, 255, 0.08);
-  --ink: #f8fafc;
-  --charcoal: #cbd5e1;
-  --slate: #94a3b8;
-  --steel: #64748b;
-  --muted: #475569;
+  --void: #08070a;
+  --obsidian: #100e13;
+  --line: #232028;
+  --line-soft: rgba(237, 234, 230, 0.08);
+  --snow: #edeae6;
+  --mist: #bfb8c1;
+  --ember: #e0794f;
+  --ember-soft: rgba(224, 121, 79, 0.55);
+  --ember-glow: rgba(224, 121, 79, 0.15);
+  --primary: #e0794f;
+  --canvas: #08070a;
+  --surface: #100e13;
+  --hairline: #232028;
+  --ink: #edeae6;
 }
 
 html {
-  scroll-behavior: smooth;
+  background-color: var(--void);
+  color: var(--snow);
+  font-family: 'Archivo', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  background-color: #060608;
-  color: #f8fafc;
+  scrollbar-width: thin;
+  scrollbar-color: var(--line) var(--void);
 }
 
 body {
-  color: var(--ink);
-  background-color: var(--canvas);
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  background-color: var(--void);
+  color: var(--snow);
   overflow-x: hidden;
+  selection-background-color: var(--ember);
 }
 
-/* Custom dark cybernetic scrollbar */
+::selection {
+  background: var(--ember);
+  color: var(--void);
+}
+
+/* Subtle apex scrollbar */
 ::-webkit-scrollbar {
-  width: 6px;
-  height: 6px;
+  width: 5px;
+  height: 5px;
 }
 ::-webkit-scrollbar-track {
-  background: #060608;
+  background: var(--void);
 }
 ::-webkit-scrollbar-thumb {
-  background: #1e293b;
-  border-radius: 3px;
+  background: var(--line);
+  border-radius: 9999px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #334155;
+  background: var(--ember);
 }
 
-/* Glassmorphism cyber utility */
-.glass-panel {
-  background: rgba(14, 17, 26, 0.7);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+/* Apex Monospace typography */
+.font-mono-apex {
+  font-family: 'IBM Plex Mono', ui-monospace, Menlo, Monaco, Consolas, monospace;
 }
 
-.glass-card {
-  background: rgba(255, 255, 255, 0.025);
+/* WebGL canvas host */
+.webgl-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Glass & Sheet styles */
+.apex-sheet {
+  background: rgba(16, 14, 19, 0.94);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border-left: 1px solid var(--line);
+  box-shadow: -20px 0 60px rgba(0, 0, 0, 0.8);
+}
+
+.apex-card {
+  background: rgba(16, 14, 19, 0.85);
+  border: 1px solid var(--line);
+  border-radius: 12px;
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
-  border: 1px solid rgba(255, 255, 255, 0.07);
   transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-.glass-card:hover {
-  background: rgba(255, 255, 255, 0.045);
-  border-color: rgba(56, 189, 248, 0.25);
-  transform: translateY(-2px);
+.apex-card:hover {
+  border-color: rgba(224, 121, 79, 0.45);
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.6), 0 0 30px rgba(224, 121, 79, 0.08);
 }
 
-/* Cyber grid texture */
-.cyber-grid {
-  background-image: 
-    linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
-  background-size: 40px 40px;
+/* Button & interactive pills */
+.apex-button-primary {
+  background: var(--snow);
+  color: var(--void);
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  padding: 0.75rem 1.6rem;
+  border-radius: 9999px;
+  transition: all 0.35s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
 }
 
-/* SVG Funnel Styling for Dark Theme */
-.funnel-edge {
-  fill: none;
-  stroke: #334155;
-  stroke-width: 1.5;
-  opacity: 0.6;
-  transition: all 0.3s ease;
+.apex-button-primary:hover {
+  background: #ffffff;
+  transform: translateY(-1px);
+  box-shadow: 0 0 25px rgba(237, 234, 230, 0.25);
 }
 
-.funnel-edge.highlighted {
-  stroke: #38bdf8;
-  stroke-width: 2.8;
-  opacity: 1;
-  filter: drop-shadow(0 0 6px rgba(56, 189, 248, 0.6));
+.apex-button-secondary {
+  background: rgba(16, 14, 19, 0.6);
+  color: var(--snow);
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.72rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  padding: 0.75rem 1.6rem;
+  border-radius: 9999px;
+  border: 1px solid var(--line);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  transition: all 0.35s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
 }
 
-.funnel-edge.dimmed {
-  opacity: 0.15;
+.apex-button-secondary:hover {
+  border-color: var(--ember);
+  color: var(--snow);
+  background: rgba(224, 121, 79, 0.08);
 }
 
-.funnel-node {
-  cursor: pointer;
-  transition: all 0.25s ease;
-}
-
-.funnel-node.dimmed {
-  opacity: 0.25;
-}
-
-.funnel-node:hover .node-box,
-.funnel-node.selected .node-box {
-  fill: #1e1b4b;
-  stroke-width: 2.2;
-  filter: drop-shadow(0 0 12px rgba(99, 102, 241, 0.5));
-}
-
-@keyframes pulseGlow {
-  0%, 100% { opacity: 0.8; transform: scale(1); }
+/* Smooth fade-in keyframes */
+@keyframes apexPulse {
+  0%, 100% { opacity: 0.6; transform: scale(1); }
   50% { opacity: 1; transform: scale(1.05); }
 }
 
-.pulse-badge {
-  animation: pulseGlow 3s infinite ease-in-out;
+.animate-apex-pulse {
+  animation: apexPulse 4s ease-in-out infinite;
 }

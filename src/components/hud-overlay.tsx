@@ -1,92 +1,145 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
-import { useScrollContext } from "./smooth-scroll-provider";
+import React from "react";
+import { SheetType } from "./sheet-drawer";
+
+interface HudOverlayProps {
+  scrollProgress: number;
+  onOpenSheet: (sheet: SheetType) => void;
+  onScrollToProgress: (targetProgress: number) => void;
+}
 
 const STAGES = [
-  { id: "hero", label: "01 // OVERVIEW", target: "hero" },
-  { id: "trust-gap", label: "02 // 1-HR GAP", target: "trust-gap" },
-  { id: "simulator", label: "03 // 7-11-4 RULE", target: "simulator" },
-  { id: "interactive-funnel", label: "04 // ARCHITECTURE", target: "interactive-funnel" },
-  { id: "youtube-moat", label: "05 // YOUTUBE MOAT", target: "youtube-moat" },
-  { id: "pillars", label: "06 // 6 PILLARS", target: "pillars" },
-  { id: "roi-calculator", label: "07 // ROI FORECAST", target: "roi-calculator" },
-  { id: "delivery-system", label: "08 // 14-30D ROADMAP", target: "delivery-system" },
-  { id: "proof-archive", label: "09 // PROOF VAULT", target: "proof-archive" },
-  { id: "proposal-calculator", label: "10 // APPLICATION", target: "proposal-calculator" },
+  { id: "base", label: "Base", target: 0.0, alt: "1,200 M", stageName: "BASE" },
+  { id: "flaw", label: "01 Flaw", target: 0.24, alt: "2,600 M", stageName: "01 TRUST GAP" },
+  { id: "law", label: "02 Law", target: 0.42, alt: "4,100 M", stageName: "02 7-11-4 RULE" },
+  { id: "moat", label: "03 Moat", target: 0.60, alt: "5,800 M", stageName: "03 YOUTUBE MOAT" },
+  { id: "econ", label: "04 Economics", target: 0.78, alt: "7,200 M", stageName: "04 ROI MODEL" },
+  { id: "summit", label: "Summit", target: 0.95, alt: "8,800 M", stageName: "SUMMIT" },
 ];
 
-export function HudOverlay() {
-  const { scrollProgress } = useScrollContext();
-  const [activeStage, setActiveStage] = useState(0);
+export function HudOverlay({
+  scrollProgress,
+  onOpenSheet,
+  onScrollToProgress,
+}: HudOverlayProps) {
+  const p = Math.max(0, Math.min(1, scrollProgress));
 
-  // Compute active stage based on scroll progress
-  useEffect(() => {
-    const index = Math.min(
-      STAGES.length - 1,
-      Math.floor(scrollProgress * STAGES.length)
-    );
-    setActiveStage(index);
-  }, [scrollProgress]);
+  // Determine current active stage
+  let activeIndex = 0;
+  if (p >= 0.88) activeIndex = 5;
+  else if (p >= 0.70) activeIndex = 4;
+  else if (p >= 0.52) activeIndex = 3;
+  else if (p >= 0.34) activeIndex = 2;
+  else if (p >= 0.16) activeIndex = 1;
+  else activeIndex = 0;
 
-  const depthPercent = Math.round(scrollProgress * 100);
+  const currentStage = STAGES[activeIndex];
+  const calculatedAltitude = Math.round(1200 + p * 7600).toLocaleString();
 
   return (
     <>
-      {/* Quick Jump Altitude Rail (Hidden on small mobile, visible on desktop) */}
-      <nav aria-label="Pipeline Stages" className="fixed right-6 top-1/2 -translate-y-1/2 z-40 hidden xl:flex flex-col gap-2 pointer-events-auto">
-        <div className="text-[9px] font-mono uppercase text-slate-400 px-2 mb-1 tracking-widest text-right">
-          Altitude
+      {/* ---------------------------------------------------- */}
+      {/* Top Header: Mark on Left + Minimalist Nav on Right */}
+      {/* ---------------------------------------------------- */}
+      <header className="fixed top-0 left-0 right-0 z-30 flex items-center justify-between px-6 py-5 md:px-10 md:py-7 pointer-events-none">
+        {/* Brand Mark */}
+        <div className="flex items-center gap-2.5 pointer-events-auto cursor-pointer" onClick={() => onScrollToProgress(0)}>
+          <span className="w-2.5 h-2.5 rounded-full bg-[#e0794f] shadow-[0_0_10px_#e0794f] animate-pulse" />
+          <span className="font-semibold tracking-[0.28em] text-sm md:text-base text-[#edeae6]">
+            OVYRO
+          </span>
         </div>
-        {STAGES.map((stage, idx) => {
-          const isActive = idx === activeStage;
+
+        {/* Minimalist Nav Links */}
+        <nav className="hidden sm:flex items-center gap-6 md:gap-8 font-mono-apex text-[11px] uppercase tracking-[0.22em] text-[#bfb8c1] pointer-events-auto">
+          <button
+            onClick={() => onOpenSheet("architecture")}
+            className="hover:text-[#edeae6] transition-colors cursor-pointer"
+          >
+            Architecture
+          </button>
+          <button
+            onClick={() => onOpenSheet("simulator")}
+            className="hover:text-[#edeae6] transition-colors cursor-pointer"
+          >
+            7-11-4 Rule
+          </button>
+          <button
+            onClick={() => onOpenSheet("calculator")}
+            className="hover:text-[#edeae6] transition-colors cursor-pointer"
+          >
+            ROI Model
+          </button>
+          <button
+            onClick={() => onOpenSheet("evidence")}
+            className="hover:text-[#edeae6] transition-colors cursor-pointer"
+          >
+            Wins (30)
+          </button>
+          <button
+            onClick={() => onOpenSheet("kickoff")}
+            className="text-[#edeae6] hover:text-white inline-flex items-center gap-2 py-1.5 px-3.5 rounded-full border border-[#232028] bg-[#100e13]/80 hover:border-[#e0794f] transition-all cursor-pointer"
+          >
+            <span className="w-1.5 h-1.5 rounded-full bg-[#e0794f]" />
+            Initiate Call
+          </button>
+        </nav>
+
+        {/* Mobile Nav Button */}
+        <div className="sm:hidden pointer-events-auto">
+          <button
+            onClick={() => onOpenSheet("kickoff")}
+            className="font-mono-apex text-[10px] uppercase tracking-[0.2em] text-[#edeae6] py-1.5 px-3 rounded-full border border-[#232028] bg-[#100e13]"
+          >
+            Apply
+          </button>
+        </div>
+      </header>
+
+      {/* ---------------------------------------------------- */}
+      {/* Right Altitude Rail */}
+      {/* ---------------------------------------------------- */}
+      <nav className="fixed right-6 md:right-10 top-1/2 -translate-y-1/2 z-20 hidden lg:flex flex-col items-end gap-3 font-mono-apex text-[10px] uppercase tracking-[0.25em] text-[#bfb8c1] pointer-events-auto">
+        {STAGES.map((s, idx) => {
+          const isActive = activeIndex === idx;
           return (
-            <a
-              key={stage.id}
-              href={`#${stage.target}`}
-              className={`group flex items-center justify-end gap-2.5 py-1 px-2 rounded transition-all ${
-                isActive
-                  ? "text-cyan-400 font-bold bg-white/[0.04]"
-                  : "text-slate-500 hover:text-slate-300"
+            <button
+              key={s.id}
+              onClick={() => onScrollToProgress(s.target)}
+              className={`flex items-center gap-3 group transition-all duration-300 py-1 cursor-pointer ${
+                isActive ? "text-[#edeae6]" : "hover:text-[#edeae6] text-[#645e69]"
               }`}
             >
-              <span className="text-[10px] font-mono opacity-0 group-hover:opacity-100 transition-opacity">
-                {stage.label}
+              <span className={`transition-all duration-300 ${isActive ? "opacity-100" : "opacity-0 group-hover:opacity-70"}`}>
+                {s.label}
               </span>
               <span
-                className={`w-1.5 transition-all duration-300 rounded-full ${
+                className={`w-1.5 h-1.5 rounded-full transition-all duration-300 ${
                   isActive
-                    ? "h-5 bg-gradient-to-b from-cyan-400 to-indigo-500 shadow-[0_0_8px_rgba(56,189,248,0.8)]"
-                    : "h-1.5 bg-slate-700 group-hover:bg-slate-500"
+                    ? "bg-[#e0794f] shadow-[0_0_8px_#e0794f] scale-125"
+                    : "bg-[#232028] group-hover:bg-[#bfb8c1]"
                 }`}
               />
-            </a>
+            </button>
           );
         })}
       </nav>
 
-      {/* Bottom Floating Telemetry Capsule */}
-      <aside aria-label="Telemetry Overlay" className="fixed bottom-4 left-4 right-4 sm:left-8 sm:right-8 z-40 pointer-events-none flex items-center justify-between">
-        <div className="px-3.5 py-1.5 rounded-full bg-[#060608]/85 backdrop-blur-xl border border-white/10 shadow-[0_4px_20px_rgba(0,0,0,0.5)] flex items-center gap-3 text-[10px] font-mono text-slate-400">
-          <div className="flex items-center gap-1.5">
-            <span className="text-slate-500">DEPTH:</span>
-            <span className="text-cyan-400 font-bold w-7">{depthPercent}%</span>
-          </div>
-          <span className="text-slate-700">|</span>
-          <div className="flex items-center gap-1.5">
-            <span className="text-slate-500 hidden sm:inline">STAGE:</span>
-            <span className="text-indigo-300 uppercase font-semibold">
-              {STAGES[activeStage]?.label.replace(/^\d+\s*\/\/\s*/, "")}
-            </span>
-          </div>
+      {/* ---------------------------------------------------- */}
+      {/* Bottom HUD Telemetry Ribbon */}
+      {/* ---------------------------------------------------- */}
+      <div className="fixed bottom-5 sm:bottom-6 left-0 right-0 z-20 flex justify-center pointer-events-none px-4">
+        <div className="inline-flex items-center gap-2 sm:gap-3 px-3.5 sm:px-4 py-1.5 sm:py-2 rounded-full border border-[#232028] bg-[#08070a]/85 backdrop-blur-md font-mono-apex text-[9px] sm:text-[11px] uppercase tracking-[0.16em] sm:tracking-[0.24em] text-[#bfb8c1] pointer-events-auto whitespace-nowrap shadow-lg">
+          <span className="text-[#edeae6] font-medium">ALT {calculatedAltitude} M</span>
+          <span className="text-[#232028]">·</span>
+          <span className="text-[#e0794f]">{currentStage.stageName}</span>
+          <span className="text-[#232028]">·</span>
+          <span className="text-[#645e69]">
+            {p > 0.92 ? "AT SUMMIT" : "SCROLL TO ASCEND"}
+          </span>
         </div>
-
-        <div className="hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#060608]/85 backdrop-blur-xl border border-white/10 shadow-[0_4px_20px_rgba(0,0,0,0.5)] text-[10px] font-mono text-slate-400">
-          <span className="text-slate-500">CORE:</span>
-          <span className="text-slate-300">THREE.JS / WEBGL</span>
-          <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse ml-1" />
-        </div>
-      </aside>
+      </div>
     </>
   );
 }

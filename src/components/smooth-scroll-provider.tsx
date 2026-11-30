@@ -16,6 +16,7 @@ const ScrollContext = createContext<ScrollContextType>({
 });
 
 export const useScrollContext = () => useContext(ScrollContext);
+export const useSmoothScroll = useScrollContext;
 
 export function SmoothScrollProvider({ children }: { children: React.ReactNode }) {
   const [scrollProgress, setScrollProgress] = useState(0);
