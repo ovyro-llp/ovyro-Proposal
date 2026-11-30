@@ -67,7 +67,12 @@ export function SheetDrawer({ activeSheet, onClose, onOpenSheet }: SheetDrawerPr
       />
 
       {/* Slide-in Sheet Container */}
-      <div className="relative w-full max-w-5xl h-full bg-[#fcfbf9] border-l border-[#e6e3dd] shadow-2xl flex flex-col z-10 overflow-hidden text-[#111015]">
+      <div
+        data-lenis-prevent
+        data-lenis-prevent-wheel
+        data-lenis-prevent-touch
+        className="relative w-full max-w-5xl h-full bg-[#fcfbf9] border-l border-[#e6e3dd] shadow-2xl flex flex-col z-10 overflow-hidden text-[#111015]"
+      >
         {/* Sheet Header */}
         <div className="flex items-center justify-between px-6 py-4 border-b border-[#e6e3dd] bg-white/95 backdrop-blur-md sticky top-0 z-20">
           <div className="flex items-center gap-3">
@@ -96,7 +101,12 @@ export function SheetDrawer({ activeSheet, onClose, onOpenSheet }: SheetDrawerPr
         </div>
 
         {/* Sheet Content Body */}
-        <div className="flex-1 overflow-y-auto px-6 py-8 md:px-12 md:py-12 space-y-12">
+        <div
+          data-lenis-prevent
+          data-lenis-prevent-wheel
+          data-lenis-prevent-touch
+          className="flex-1 min-h-0 overflow-y-auto overscroll-contain px-6 py-8 md:px-12 md:py-12 space-y-12"
+        >
           {activeSheet === "trust-gap" && (
             <div className="space-y-8">
               <TrustGapSection />
